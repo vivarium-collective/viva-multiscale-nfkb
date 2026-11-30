@@ -12,6 +12,7 @@ studies:
 - s0-coupling-calibration
 - s1-survival-validation
 - s2-dose
+- s3-distance
 expert_docs: []
 proposed_inputs:
   _note: "Agent-suggested inputs the expert did NOT provide; the expert accepts or declines each."
