@@ -1,5 +1,9 @@
 # What the model shows
 
+**In short:** four results, each from the model's own runs. The model does not yet match experiments in which cells with
+working NF-κB mostly survive constant TNF, and each result below says what it shows and what it does not. New to this?
+{doc}`beginners/09-what-we-found` explains them from the beginning.
+
 ## The three scales run as one model
 
 The TNF field, the NF-κB signalling and the cell's fate run together, on a laptop and on

@@ -1,5 +1,8 @@
 # The cell-fate network (Calzone 2010)
 
+**In short:** a published network of 31 on-or-off switches that gives a cell's fate. Its three outputs are survival,
+apoptosis and necrosis. New to this? {doc}`../beginners/05-fate-network` explains it from the beginning.
+
 The composite's fate layer is the cell-fate network of Calzone et al. (2010), kept whole: 31 nodes, every rule
 ({doc}`../design/boolean`). This page shows the network itself, built up from what a node is, so that every later
 argument about it can be checked here.

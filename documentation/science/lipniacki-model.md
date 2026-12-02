@@ -1,5 +1,8 @@
 # The NF-κB model (Lipniacki 2004)
 
+**In short:** a set of equations for how the signalling proteins inside the cell change over time. After TNF arrives,
+NF-κB enters the nucleus in damped waves. New to this? {doc}`../beginners/04-nfkb-waves` explains it from the beginning.
+
 The composite's kinetic layer is the NF-κB model of Lipniacki et al. (2004), as curated in BioModels
 (BIOMD0000000786). This page builds it up from its parts, so that the quantity the fate layer reads, NF-κB's nuclear
 fraction $f$, and the three rates taken from it can be followed back to the model.

@@ -1,5 +1,9 @@
 # Scales: what makes this multiscale
 
+**In short:** three pieces work at three scales: the fluid around the cell, the cell's interior, and the cell's fate. Their
+timescales span about four orders of magnitude. New to this? {doc}`../beginners/01-big-picture` explains it from the
+beginning.
+
 "Multiscale" here means two things, and the design has to respect both.
 
 ## Scales of organisation
