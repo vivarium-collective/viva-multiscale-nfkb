@@ -2,6 +2,8 @@
 
 **The question this chapter answers:** what does TNF do to a cell, and what are the cell's possible fates?
 
+If the words TNF, receptor or NF-κB are new, chapter 0 introduces them from the beginning.
+
 ## What TNF is
 
 Tumour necrosis factor (TNF) is a **cytokine**: a signalling protein that cells release to talk to each other. Immune

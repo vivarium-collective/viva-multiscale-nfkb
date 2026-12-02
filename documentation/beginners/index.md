@@ -9,6 +9,7 @@ and a short note on where its numbers come from, for anyone who wants to check t
 
 The chapters, in order:
 
+- **Chapter 0, meet TNF and NF-κB:** the two molecules the model is about, from the beginning. Read this first.
 - **Chapter 1, the big picture:** what question the model answers, and the three pieces it is built from.
 - **Chapter 2, TNF and cell fate:** what TNF is, and the three ways a cell can respond to it.
 - **Chapter 3, how TNF arrives:** how a signal spreads through the fluid around a cell, and how much of it a cell's
@@ -26,6 +27,7 @@ The chapters, in order:
 :hidden:
 :maxdepth: 1
 
+00-meet-tnf-and-nfkb
 run-the-notebook
 01-big-picture
 02-tnf-and-fates

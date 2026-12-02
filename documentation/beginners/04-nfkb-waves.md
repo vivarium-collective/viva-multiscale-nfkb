@@ -3,6 +3,8 @@
 **The question this chapter answers:** what happens inside the cell once TNF binds, and why does NF-κB rise and fall in
 waves?
 
+If NF-κB itself is new to you, read chapter 0 first: it explains what the protein is and what it does in a cell.
+
 ## The model inside the cell
 
 Inside the cell, the model follows amounts of about a dozen signalling molecules over time. Each molecule, or
@@ -42,22 +44,23 @@ Under TNF at its maximum, with every receptor occupied, the model gives these va
 | Time after TNF arrives | f, the nuclear fraction |
 |---|---|
 | At arrival | 0.0077 |
-| 24 minutes | 0.933, the first peak |
-| 65 to 100 minutes | below 0.1 |
-| 2 to 5 hours | between about 0.2 and 0.38 |
-| From about 6 hours | 0.28, settled |
+| 23.7 minutes | 0.933, the first peak |
+| About 65 to 100 minutes | below 0.1 |
+| 2 hours 15 minutes | 0.43, a second, smaller peak |
+| 2, 3, 4 and 5 hours | 0.35, 0.21, 0.32 and 0.27 |
+| About 6 hours | 0.28, close to settled |
 
-Three more measures of the same wave:
+Between the peaks, the waves come about every 100 minutes. Three more measures of the wave:
 
-- NF-κB reaches halfway to its first peak in about 5.6 minutes.
+- NF-κB reaches halfway to its first peak in about 5.6 minutes (337 seconds).
 - Its oscillation repeats about every 100 minutes (98 to 102 minutes in the model).
-- The target protein A20 appears about 35 minutes after NF-κB enters the nucleus.
+- The target protein A20 reaches halfway to its first peak about 35 minutes after NF-κB does.
 
 ## What to remember
 
 - The protein model has no randomness: one input, one curve.
 - f is the share of NF-κB in the nucleus, and it is the signal the fate network reads.
-- Feedback from IκBα and A20 makes NF-κB rise in damped waves, with a peak near 24 minutes.
+- Feedback from IκBα and A20 makes NF-κB rise in damped waves, with a first peak near 24 minutes.
 
 Try it: chapter 4 of the notebook sets TNF between zero and its maximum, and plays the wave in time.
 

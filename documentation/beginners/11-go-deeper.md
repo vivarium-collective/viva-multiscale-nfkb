@@ -5,6 +5,7 @@ counterpart in the rest of the documentation.
 
 | Beginner chapter | Technical pages |
 |---|---|
+| 0, meet TNF and NF-κB | {doc}`../science/biology`, {doc}`../science/lipniacki-model` |
 | 1, the big picture | {doc}`../science/scales`, {doc}`../design/architecture` |
 | 2, TNF and cell fate | {doc}`../science/biology`, {doc}`../science/calzone-network` |
 | 3, how TNF arrives | {doc}`../math/diffusion`, {doc}`../design/spatial` |
