@@ -1,7 +1,10 @@
 import marimo
 
 __generated_with = "0.26.0"
-app = marimo.App(width="medium", app_title="For beginners: the model, one chapter at a time")
+app = marimo.App(
+    width="medium",
+    app_title="For beginners: the model, one chapter at a time",
+)
 
 with app.setup:
     # Everything the chapters use. Names defined here are visible to every cell.
@@ -16,12 +19,12 @@ with app.setup:
     import matplotlib.pyplot as plt
     import numpy as np
     import roadrunner
+    from matplotlib.patches import Rectangle
     from process_bigraph.composite_spec import discover_specs
     from process_bigraph.composite_spec import get as get_composite_spec
     from viva_multiscale_nfkb.core import build_core
     from wigglystuff import (
         GraphWidget,
-        HeatmapSelect,
         Knob,
         PlaySlider,
         SortableList,
@@ -45,6 +48,13 @@ with app.setup:
     KD_UM = 1.9e-5  # the dissociation constant of TNF at its receptor: 19 picomolar, written in micromolar
     DIFFUSION_UM2_S = 100.0  # how fast TNF spreads, in square micrometres per second
     BOX_UM = 200.0  # the model's box is 200 micrometres wide
+
+    # The dose study's grid: the held occupancies and death clocks it covers, and the two NF-κB settings.
+    OCCUPANCIES = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1]
+    OCCUPANCY_LABELS = [f"{occupancy:g}" for occupancy in OCCUPANCIES]
+    CLOCKS = [30, 60, 120]
+    ARM_OF = {"working": "intact", "blocked": "knocked_out"}
+    LABEL_OF = {arm: label for label, arm in ARM_OF.items()}
 
     def load_script(relative_path):
         """Load one of the repository's own scripts, without running its __main__ block."""
@@ -91,6 +101,7 @@ def steps_between(edges, source, target):
                 queue.append(there)
     return reached.get(target)
 
+
 @app.function
 def fate_graph():
     """The fate network's nodes, and an arrow from each node to every node its rule reads."""
@@ -107,17 +118,27 @@ def fate_graph():
     )
     return sorted(nodes), edges
 
+
+@app.function
+def receptor_steps():
+    """Arrows from the receptor to the death enzyme caspase-8, and to NF-κB, in the fate network's wiring."""
+    _, edges = fate_graph()
+    return steps_between(edges, "TNFR", "CASP8"), steps_between(edges, "TNFR", "NFkB")
+
+
 @app.function
 @mo.cache
 def fates_at_nfkb_input(nfkb_on):
     """Fate probabilities at TNF on, with NF-κB's input held at nfkb_on (tutorial 2's computation)."""
     return boolean_fates_script.fates(nfkb_on)
 
+
 @app.function
 @mo.cache
 def fates_at_clock(minutes_per_unit):
     """Fate probabilities after 8 hours, with the death clock set to minutes_per_unit (tutorial 4's computation)."""
     return death_clock_script.fates(1.0 / (60.0 * minutes_per_unit))
+
 
 @app.function
 @mo.cache
@@ -141,11 +162,13 @@ def nfkb_trajectory(tnf_r, points_per_hour=60):
     total = column("IKKactive_IkB_NFKB") + column("NFKB") + column("IkB_NFKB") + (nuclear + column("IkB_NFKB_nuc")) / kv
     return {"t": data[:, 0], "f": (nuclear / kv) / total, "A20": column("A20")}
 
+
 @app.function
 def first_peak_index(values):
     """Index of the first local maximum of a curve."""
     rises = np.diff(values)
     return int(np.where((rises[:-1] > 0) & (rises[1:] <= 0))[0][0]) + 1
+
 
 @app.function
 def half_rise_time(t, values):
@@ -153,6 +176,7 @@ def half_rise_time(t, values):
     peak = first_peak_index(values)
     halfway = values[0] + (values[peak] - values[0]) / 2
     return t[int(np.argmax(values >= halfway))]
+
 
 @app.function
 @mo.cache
@@ -173,6 +197,7 @@ def whole_model_after(minutes):
         },
     }
 
+
 @app.function
 def tnf_from_puff_um(distance_um, seconds):
     """TNF concentration (µM) at a distance from a puff released at time zero, spreading freely in two dimensions.
@@ -183,14 +208,17 @@ def tnf_from_puff_um(distance_um, seconds):
     sigma_squared = 5.0**2 + 2.0 * DIFFUSION_UM2_S * np.asarray(seconds, dtype=float)
     return amount / (2.0 * np.pi * sigma_squared) * np.exp(-(distance_um**2) / (2.0 * sigma_squared))
 
+
 @app.function
 def occupancy(tnf_um):
     """Fraction of receptors holding TNF, for a TNF concentration in micromolar."""
     return tnf_um / (tnf_um + KD_UM)
 
+
 @app.function
 def dose_points():
     return json.loads(DOSE_FILE.read_text())["points"]
+
 
 @app.function
 def pick(point_list, occupancy_value, arm, minutes):
@@ -202,20 +230,175 @@ def pick(point_list, occupancy_value, arm, minutes):
     )
 
 
+@app.function
+def state_readout(state):
+    """One sentence on NF-κB at rest, or at the first wave's peak, from the protein model (TNF_R = 1)."""
+    if state == "resting":
+        share = nfkb_trajectory(0.0)["f"][0]
+        return (
+            "NF-κB is held outside the nucleus by IκBα, and no protective genes are being switched on. "
+            f"About **{100 * share:.2f}%** of NF-κB is free (not bound to IκBα) and inside the nucleus."
+        )
+    share = nfkb_trajectory(1.0)["f"][24]
+    return (
+        "IκBα has been destroyed, and NF-κB has flooded into the nucleus. "
+        f"Twenty-four minutes after TNF arrives at the model's maximum input, **{100 * share:.0f}%** of NF-κB is inside the nucleus, "
+        "the highest point of the first wave."
+    )
+
+
+@app.function
+def puff_figure(distance_um, seconds):
+    """TNF at one distance from a free puff, over two minutes; a marker shows the chosen time."""
+    times = np.linspace(0, 120, 481)
+    fig, ax = plt.subplots(figsize=(7, 3))
+    ax.plot(times, tnf_from_puff_um(distance_um, times) / KD_UM, color="#2b6cb0")
+    ax.axhline(10, color="grey", linestyle="--", linewidth=1)
+    ax.axvline(seconds, color="#c05621", linewidth=1)
+    ax.set_xlabel("seconds since release")
+    ax.set_ylabel("TNF, as a multiple of K_d")
+    ax.set_title(f"TNF at {distance_um:.0f} µm from the source")
+    return fig
+
+
+@app.function
+def wave_figure(trajectory, minute):
+    """NF-κB's nuclear fraction over six hours; a marker shows the chosen minute."""
+    fig, ax = plt.subplots(figsize=(7, 3))
+    ax.plot(trajectory["t"] / 60.0, trajectory["f"], color="#2b6cb0")
+    ax.axvline(minute, color="#c05621", linewidth=1)
+    ax.set_xlabel("minutes after TNF arrives")
+    ax.set_ylabel("nuclear fraction f")
+    ax.set_ylim(0, 1)
+    return fig
+
+
+@app.function
+def dose_grid(arm):
+    """The dose study's share of cells alive after 24 hours: a row per held occupancy, a column per death clock."""
+    points = dose_points()
+    return np.array([[pick(points, o, arm, m)["alive_24h"] for m in CLOCKS] for o in OCCUPANCIES])
+
+
+@app.function
+def dose_figure(occupancy_value, minutes, arm):
+    """Left: the dose study's percent of cells alive after 24 hours, with the chosen cell outlined. Right: that cell's day."""
+    points = dose_points()
+    grid = dose_grid(arm)
+    row, col = OCCUPANCIES.index(occupancy_value), CLOCKS.index(minutes)
+    fig, (grid_ax, curve_ax) = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw={"width_ratios": [1, 1.5]})
+    grid_ax.imshow(100 * grid, cmap="viridis", vmin=0, vmax=100, aspect="auto")
+    for r in range(len(OCCUPANCIES)):
+        for c in range(len(CLOCKS)):
+            grid_ax.text(c, r, f"{100 * grid[r, c]:.0f}", ha="center", va="center", color="white" if grid[r, c] < 0.5 else "black")
+    grid_ax.add_patch(Rectangle((col - 0.5, row - 0.5), 1, 1, fill=False, edgecolor="#c05621", linewidth=3))
+    grid_ax.set_xticks(range(len(CLOCKS)), [str(m) for m in CLOCKS])
+    grid_ax.set_yticks(range(len(OCCUPANCIES)), OCCUPANCY_LABELS)
+    grid_ax.set_xlabel("death clock, minutes per unit")
+    grid_ax.set_ylabel("held TNF occupancy")
+    grid_ax.set_title(f"NF-κB {LABEL_OF[arm]}: cells alive\nafter 24 hours, %")
+    day = pick(points, occupancy_value, arm, minutes)["survival_curve_hourly"]
+    curve_ax.plot(range(len(day)), [100 * share for share in day], color="#2b6cb0")
+    curve_ax.set_xlabel("hours after TNF is applied")
+    curve_ax.set_ylabel("cells alive, %")
+    curve_ax.set_ylim(0, 100)
+    curve_ax.set_title("The chosen cell of the grid, over the first day")
+    fig.tight_layout()
+    return fig
+
+
+@app.function
+def check_headline_numbers():
+    """Assert every headline number the beginners pages quote. Fixed inputs only: no widget is read here."""
+    # Chapter 2: the receptor-to-enzyme distances, from the fate network's rules.
+    assert receptor_steps() == (2, 4)
+
+    # Chapter 3: the free-spreading puff at 40 micrometres peaks near 29 times Kd, about 4 seconds after release.
+    times = np.arange(0.01, 60.0, 0.01)
+    curve = tnf_from_puff_um(40.0, times) / KD_UM
+    assert abs(curve.max() - 29.3) < 0.5, curve.max()
+    assert abs(times[int(np.argmax(curve))] - 3.9) < 0.2
+
+    # Chapter 4: the protein model, with TNF_R = 1, in one-second steps.
+    fine = nfkb_trajectory(1.0, points_per_hour=3600)
+    t, f = fine["t"], fine["f"]
+    assert abs(f[0] - 0.0077) < 1e-4, f[0]
+    peak = first_peak_index(f)
+    assert abs(f[peak] - 0.933) < 5e-4, f[peak]
+    assert abs(t[peak] / 60.0 - 23.7) < 0.1, t[peak] / 60.0
+    assert abs(half_rise_time(t, f) - 337.0) <= 2.0, half_rise_time(t, f)
+    assert abs(f[-1] - 0.281) < 1e-3, f[-1]
+    second = peak + 1 + first_peak_index(f[peak + 1:])
+    assert abs(f[second] - 0.428) < 5e-3, f[second]
+    assert abs(t[second] / 60.0 - 135.0) < 2.0, t[second] / 60.0
+    hourly = [float(f[int(np.argmin(abs(t - h * 3600.0)))]) for h in (2, 3, 4, 5)]
+    for got, want in zip(hourly, (0.351, 0.209, 0.318, 0.265)):
+        assert abs(got - want) < 2e-3, (got, want)
+    a20_gap = half_rise_time(t, fine["A20"]) - half_rise_time(t, f)
+    assert abs(a20_gap - 2107.0) <= 3.0, a20_gap
+
+    # Chapter 5: the fate network at the two ends of the NF-κB input.
+    off = fates_at_nfkb_input(0.0)
+    on = fates_at_nfkb_input(1.0)
+    assert abs(off["Apoptosis"] - 0.910) < 1.5e-3 and abs(off["NonACD"] - 0.090) < 1.5e-3, off
+    assert abs(on["Survival"] - 0.014) < 1.5e-3 and abs(on["Apoptosis"] - 0.950) < 1.5e-3, on
+    assert abs(on["NonACD"] - 0.032) < 1.5e-3, on
+
+    # Chapter 6: the whole model after ten minutes.
+    run = whole_model_after(10)
+    assert abs(run["nfkb_fraction"] - 0.70013) < 1e-4, run["nfkb_fraction"]
+    assert abs(run["tnf_um"] / KD_UM - 10.0) < 0.01, run["tnf_um"] / KD_UM
+    assert abs(run["receptor_occupancy"] - 10.0 / 11.0) < 1e-4
+    assert all(run["fates"][k] == 0.0 for k in ("Survival", "Apoptosis", "NonACD"))
+
+    # Chapter 7: the death clock at 30 minutes per unit, from the tutorial's own settings.
+    clock = fates_at_clock(30.0)
+    assert abs(clock["Survival"] - 0.024) < 1.5e-3 and abs(clock["Apoptosis"] - 0.683) < 1.5e-3, clock
+    assert abs(clock["NonACD"] - 0.394) < 1.5e-3, clock
+
+    # Chapter 8: the check file's first lines hold the value the chapter quotes.
+    assert "0.5626781" in "\n".join((ROOT / "checks/boolean/pair-nfkb-analytic/case.yaml").read_text().splitlines()[:3])
+
+    # Chapter 9: the dose study's data.
+    points = dose_points()
+    assert len(points) == 102
+    assert abs(pick(points, 0.005, "intact", 30)["alive_24h"] - 0.9376) < 1e-4
+    assert abs(pick(points, 1, "knocked_out", 120)["alive_24h"] - 0.1378) < 1e-3
+
+    # Chapter 9: the grid as drawn, read back from the figure, against the numbers 09-what-we-found.md quotes. At the
+    # lowest occupancy 93 to 99 in 100 are alive. At occupancy 1, none are alive on the 30-minute clock, and on the
+    # 120-minute clock 24 in 100 are alive with NF-κB working and 14 with it blocked.
+    for label, alive_at_full_dose_slow_clock in (("working", 24), ("blocked", 14)):
+        figure = dose_figure(1, 120, ARM_OF[label])
+        grid_axes = figure.axes[0]
+        drawn = np.asarray(grid_axes.images[0].get_array())  # percent alive: a row per occupancy, a column per clock
+        assert drawn.shape == (len(OCCUPANCIES), len(CLOCKS))
+        assert grid_axes.yaxis_inverted(), "row 0 (occupancy 0.005) must be drawn at the top"
+        assert [tick.get_text() for tick in grid_axes.get_yticklabels()] == OCCUPANCY_LABELS
+        assert [tick.get_text() for tick in grid_axes.get_xticklabels()] == [str(m) for m in CLOCKS]
+        assert 93 <= drawn[0].min() and drawn[0].max() <= 99.5, drawn[0]
+        assert round(drawn[-1, 0]) == 0, drawn[-1, 0]
+        assert round(drawn[-1, 2]) == alive_at_full_dose_slow_clock, (label, drawn[-1, 2])
+        assert grid_axes.patches[0].get_xy() == (1.5, len(OCCUPANCIES) - 1.5)  # the outline sits on the chosen cell
+        for text in grid_axes.texts:  # every number printed in the grid is the drawn value of its own cell
+            column, row = text.get_position()
+            assert text.get_text() == f"{drawn[int(row), int(column)]:.0f}"
+        plt.close(figure)
+
+
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
     # For beginners: the model, one chapter at a time
 
-    This notebook follows the beginners section of the documentation, chapter for chapter. Most chapters have a
-    control. Move a slider or press play, and read the sentence under it. Install the project and its notebook tools first (see the run guide). After that, nothing else is needed beyond
-    the project itself.
+    This notebook follows the beginners section of the documentation, chapter for chapter. To run it, follow the run
+    guide in that section. Most chapters have a control: a blue word or number you drag, click or choose from a list, a slider
+    you move, or a play button. Use it, then read the sentence under it.
 
-    A word on the numbers: every number in a chapter comes from a computation run in this notebook, or from the
-    repository's own data, or from a published value the chapter cites. The last cell checks the headline numbers, so you can see that the notebook still agrees
-    with the documentation.
+    A word on the numbers: every number in a chapter comes from a computation run in this notebook, from the
+    repository's own data, or from a published value the chapter cites. At the bottom, a button checks the headline
+    numbers, so you can see that the notebook still agrees with the documentation.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -229,10 +412,11 @@ def _():
     **NF-κB** is a protein that switches genes on. A gene is a stretch of DNA that carries the instructions for one protein.
     In a resting cell it is held outside the nucleus (the compartment that holds the DNA), bound to an
     inhibitor called IκBα. After TNF arrives, the inhibitor is destroyed, and NF-κB moves into the nucleus, where it
-    switches on protective genes, which help the cell survive TNF. Choose a state below. "After TNF" uses the model's maximum TNF input. The
-    share of NF-κB that is free (not bound to IκBα) and inside the nucleus in each.
+    switches on protective genes, which help the cell survive TNF.
+
+    Choose a state below. "After TNF" uses the model's maximum TNF input. The readout is the share of NF-κB that is free
+    (not bound to IκBα) and inside the nucleus.
     """)
-    return
 
 
 @app.cell
@@ -243,21 +427,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _(state_ui):
-    if state_ui.value["choice"] == "resting":
-        _f = nfkb_trajectory(0.0)["f"][0]
-        _words = (
-            "NF-κB is held outside the nucleus by IκBα, and no protective genes are being switched on. "
-            f"About **{100 * _f:.2f}%** of NF-κB is free (not bound to IκBα) and inside the nucleus."
-        )
-    else:
-        _f = nfkb_trajectory(1.0)["f"][24]
-        _words = (
-            "IκBα has been destroyed, and NF-κB has flooded into the nucleus. "
-            f"Twenty-four minutes after TNF arrives at the model's maximum input, **{100 * _f:.0f}%** of NF-κB is inside the nucleus, "
-            "the highest point of the first wave."
-        )
-    mo.vstack([state_ui, mo.md(_words)])
-    return
+    mo.md(f"State: {state_ui}\n\n{state_readout(state_ui.value['choice'])}")
 
 
 @app.cell(hide_code=True)
@@ -269,7 +439,6 @@ def _():
     Here, one slider walks through the first two hours after TNF arrives at a cell, at the model's maximum TNF input.
     Press play, or drag the slider, and watch NF-κB's nuclear fraction, which is the share of NF-κB inside the nucleus.
     """)
-    return
 
 
 @app.cell
@@ -280,16 +449,17 @@ def _():
 
 @app.cell(hide_code=True)
 def _(minute_ui):
-    _traj = nfkb_trajectory(1.0)
-    _minute = int(minute_ui.value["value"])
+    minute_now = int(minute_ui.value["value"])
     mo.vstack(
         [
-            mo.md(f"**Minute {_minute} after TNF arrives.**"),
+            mo.md(f"**Minute {minute_now} after TNF arrives.**"),
             minute_ui,
-            mo.md(f"NF-κB's nuclear fraction, f, is **{_traj['f'][_minute]:.3f}** (0 means none in the nucleus; 1 means all of it)."),
+            mo.md(
+                f"NF-κB's nuclear fraction, f, is **{nfkb_trajectory(1.0)['f'][minute_now]:.3f}** "
+                "(0 means none in the nucleus; 1 means all of it)."
+            ),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -301,7 +471,6 @@ def _():
     the race: NF-κB's protective genes against the death machinery. Drag a step up or down until the list reads
     in the order the cell follows it.
     """)
-    return
 
 
 @app.cell
@@ -317,27 +486,23 @@ def _():
 
 @app.cell(hide_code=True)
 def _(chain_ui):
-    _in_order = list(chain_ui.value["value"]) == CHAIN_ORDER
+    chain_in_order = list(chain_ui.value["value"]) == CHAIN_ORDER
     mo.vstack(
         [
             chain_ui,
-            mo.md("The order is correct." if _in_order else "Not yet. Keep going: the protective proteins come last."),
+            mo.md("The order is correct." if chain_in_order else "Not yet. Keep going: the protective proteins come last."),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
 def _():
-    _nodes, _edges = fate_graph()
-    _caspase_steps = steps_between(_edges, "TNFR", "CASP8")
-    _nfkb_steps = steps_between(_edges, "TNFR", "NFkB")
+    caspase_steps, nfkb_steps = receptor_steps()
     mo.md(
         f"In the fate network, counting arrows from the receptor (a step is one arrow in the wiring): the death enzyme "
-        f"caspase-8 is **{_caspase_steps}** steps away, and NF-κB is **{_nfkb_steps}** steps away. The death signal is "
+        f"caspase-8 is **{caspase_steps}** steps away, and NF-κB is **{nfkb_steps}** steps away. The death signal is "
         "closer to the receptor, so in this model it wins the race more often (chapter 9 shows what that does to survival)."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -345,12 +510,12 @@ def _():
     mo.md(r"""
     ## Chapter 3: how TNF arrives
 
-    Move the cell's distance from a puff of TNF released at the source (in micrometres, µm, a thousandth of a millimetre), and the time since release. The curve shows how
+    A puff of TNF is released at the source. Drag the cell's distance from the source (in micrometres, µm, a thousandth
+    of a millimetre), and press play to move the time since release. The curve shows how
     much TNF reaches the cell, in multiples of the dissociation constant, K_d: the TNF level at which half the receptors
     hold TNF. Occupancy is the fraction of receptors holding a TNF molecule. The dashed line is the level the full box, with walls,
     settles to: ten times K_d. This curve has no walls, so it fades after its peak.
     """)
-    return
 
 
 @app.cell
@@ -364,32 +529,20 @@ def _():
 
 @app.cell(hide_code=True)
 def _(distance_ui, seconds_ui):
-    _d = float(distance_ui.value["amount"])
-    _s = float(seconds_ui.value["value"])
-    _now = float(tnf_from_puff_um(_d, _s))
-    _times = np.linspace(0, 120, 481)
-    _curve = tnf_from_puff_um(_d, _times) / KD_UM
-    _fig, _ax = plt.subplots(figsize=(7, 3))
-    _ax.plot(_times, _curve, color="#2b6cb0")
-    _ax.axhline(10, color="grey", linestyle="--", linewidth=1)
-    _ax.axvline(_s, color="#c05621", linewidth=1)
-    _ax.set_xlabel("seconds since release")
-    _ax.set_ylabel("TNF, as a multiple of K_d")
-    _ax.set_title(f"TNF at {_d:.0f} µm from the source")
+    puff_distance_um = float(distance_ui.value["amount"])
+    puff_seconds = float(seconds_ui.value["value"])
+    puff_now_um = float(tnf_from_puff_um(puff_distance_um, puff_seconds))
     mo.vstack(
         [
-            mo.md("**Distance from the source**"),
-            distance_ui,
-            mo.md("**Seconds since release**"),
+            mo.md(f"The cell is {distance_ui} from the source. **Seconds since release:**"),
             seconds_ui,
             mo.md(
-                f"At {_d:.0f} µm and {_s:.0f} s: TNF is **{_now / KD_UM:.1f}** times the dissociation constant, so "
-                f"occupancy is **{occupancy(_now):.2f}**."
+                f"At {puff_distance_um:.0f} µm and {puff_seconds:.0f} s: TNF is **{puff_now_um / KD_UM:.1f}** times the "
+                f"dissociation constant, so occupancy is **{occupancy(puff_now_um):.2f}**."
             ),
-            _fig,
+            puff_figure(puff_distance_um, puff_seconds),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -400,7 +553,6 @@ def _():
     Set TNF_R, the model's TNF input to the receptors, from 0 (none) to 1 (the most the model allows). Then press play.
     Each rise and fall is a wave. The model is run for six hours, and the orange marker follows the minute you pick.
     """)
-    return
 
 
 @app.cell
@@ -414,26 +566,17 @@ def _():
 
 @app.cell(hide_code=True)
 def _(tnf_ui, wave_ui):
-    _traj = nfkb_trajectory(round(float(tnf_ui.value["amount"]), 2))
-    _minutes = _traj["t"] / 60.0
-    _minute = int(wave_ui.value["value"])
-    _fig, _ax = plt.subplots(figsize=(7, 3))
-    _ax.plot(_minutes, _traj["f"], color="#2b6cb0")
-    _ax.axvline(_minute, color="#c05621", linewidth=1)
-    _ax.set_xlabel("minutes after TNF arrives")
-    _ax.set_ylabel("nuclear fraction f")
-    _ax.set_ylim(0, 1)
+    wave_tnf_r = round(float(tnf_ui.value["amount"]), 2)
+    wave_traj = nfkb_trajectory(wave_tnf_r)
+    wave_minute = int(wave_ui.value["value"])
     mo.vstack(
         [
-            mo.md("**TNF_R, the TNF input (0 = none, 1 = the most the model allows)**"),
-            tnf_ui,
-            mo.md("**Minute after TNF arrives**"),
+            mo.md(f"TNF_R is {tnf_ui}. **Minute after TNF arrives:**"),
             wave_ui,
-            mo.md(f"At minute {_minute}: f = **{_traj['f'][_minute]:.3f}**, with TNF_R = **{float(tnf_ui.value['amount']):.2f}**."),
-            _fig,
+            mo.md(f"At minute {wave_minute}: f = **{wave_traj['f'][wave_minute]:.3f}**, with TNF_R = **{wave_tnf_r:.2f}**."),
+            wave_figure(wave_traj, wave_minute),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -442,14 +585,14 @@ def _():
     ## Chapter 5: the fate network
 
     Drag the knob to set NF-κB's nuclear fraction, f (chapter 4), the input the fate network receives: from 0 (none) to 1 (all of
-    it). The graph shows only the network's wiring, and it does not change with the knob. Each dot is a switch, and an arrow from
-    one dot to another means the second switch's rule reads the first. The three numbers are shares of 20,000 simulated
-    cells with each fate on, after 40 Calzone units. A Calzone unit is the network's own unit of time. This table uses Calzone's
-    own published rates, with no clock (chapter 7 links the clock to minutes). A cell can carry both
-    the apoptosis and the necrosis switch on, so the shares can overlap. Apoptosis is orderly cell death; necrosis, here
-    NonACD, is cell death by bursting.
+    it). The graph below shows only the network's wiring, and it does not change with the knob. Each dot is a switch, and an arrow from
+    one dot to another means the second switch's rule reads the first.
+
+    The three numbers are shares of 20,000 simulated cells with each fate on, after 40 Calzone units. A Calzone unit is the
+    network's own unit of time. This table uses Calzone's own published rates, with no clock (chapter 7 links the clock to
+    minutes). A cell can carry both the apoptosis and the necrosis switch on, so the shares can overlap. Apoptosis is orderly
+    cell death; necrosis, here NonACD, is cell death by bursting.
     """)
-    return
 
 
 @app.cell
@@ -462,25 +605,26 @@ def _():
 
 @app.cell(hide_code=True)
 def _(knob_ui):
-    _f = round(float(knob_ui.value["value"]), 2)
-    _fates = fates_at_nfkb_input(_f)
-    mo.vstack(
+    knob_f = round(float(knob_ui.value["value"]), 2)
+    knob_fates = fates_at_nfkb_input(knob_f)
+    mo.hstack(
         [
             knob_ui,
             mo.md(
-                f"NF-κB input **f = {_f:.2f}**. Share of cells with each fate on: survival **{_fates['Survival']:.3f}**, "
-                f"apoptosis **{_fates['Apoptosis']:.3f}**, necrosis (NonACD) **{_fates['NonACD']:.3f}**."
+                f"NF-κB input **f = {knob_f:.2f}**. Share of cells with each fate on: survival **{knob_fates['Survival']:.3f}**, "
+                f"apoptosis **{knob_fates['Apoptosis']:.3f}**, necrosis (NonACD) **{knob_fates['NonACD']:.3f}**."
             ),
-        ]
+        ],
+        justify="start",
+        align="center",
+        gap=2,
     )
-    return
 
 
 @app.cell(hide_code=True)
 def _():
-    _nodes, _edges = fate_graph()
-    mo.ui.anywidget(GraphWidget(nodes=_nodes, edges=_edges, height=460))
-    return
+    graph_nodes, graph_edges = fate_graph()
+    mo.ui.anywidget(GraphWidget(nodes=graph_nodes, edges=graph_edges, height=460))
 
 
 @app.cell(hide_code=True)
@@ -491,28 +635,34 @@ def _():
     The whole model is run for ten minutes, once. No cell has switched a fate on yet at that point, so the three fate shares
     are zero. The table follows one cell along the chain: the TNF at the cell,
     the receptor occupancy it causes, NF-κB's nuclear fraction, and the share of cells with each fate on. Concentrations
-    are in micromolar (µM), a millionth of a mole per litre.
+    are in micromolar (µM), a millionth of a mole per litre. Press the button to run it. The first run takes several seconds.
     """)
-    return
+
+
+@app.cell
+def _():
+    script_mode = mo.app_meta().mode == "script"
+    run_model_ui = mo.ui.run_button(label="Run the whole model for ten minutes")
+    run_model_ui
+    return run_model_ui, script_mode
 
 
 @app.cell(hide_code=True)
-def _():
-    _run = whole_model_after(10)
-    _kd_times = _run["tnf_um"] / KD_UM
+def _(run_model_ui, script_mode):
+    mo.stop(not (script_mode or run_model_ui.value))
+    whole_run = whole_model_after(10)
     mo.md(
         f"""
         | Link in the chain | Value after 10 minutes |
         |---|---|
-        | TNF at the cell | {_run['tnf_um']:.6f} µM, which is **{_kd_times:.1f}** times the dissociation constant |
-        | Receptor occupancy (equal to TNF_R here) | **{_run['receptor_occupancy']:.3f}** |
-        | NF-κB nuclear fraction, f | **{_run['nfkb_fraction']:.4f}** |
-        | Share with survival on | **{_run['fates']['Survival']:.3f}** |
-        | Share with apoptosis on | **{_run['fates']['Apoptosis']:.3f}** |
-        | Share with necrosis (NonACD) on | **{_run['fates']['NonACD']:.3f}** |
+        | TNF at the cell | {whole_run['tnf_um']:.6f} µM, which is **{whole_run['tnf_um'] / KD_UM:.1f}** times the dissociation constant |
+        | Receptor occupancy (equal to TNF_R here) | **{whole_run['receptor_occupancy']:.3f}** |
+        | NF-κB nuclear fraction, f | **{whole_run['nfkb_fraction']:.4f}** |
+        | Share with survival on | **{whole_run['fates']['Survival']:.3f}** |
+        | Share with apoptosis on | **{whole_run['fates']['Apoptosis']:.3f}** |
+        | Share with necrosis (NonACD) on | **{whole_run['fates']['NonACD']:.3f}** |
         """
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -524,32 +674,25 @@ def _():
     minutes one unit lasts. The protective genes keep their speed in real seconds, so the setting changes how fast the death
     machinery runs. The sentence below gives the share of cells with each fate on after eight hours.
     """)
-    return
 
 
 @app.cell
 def _():
-    _clock_widget = TangleSelect(["0.5", "2", "10", "30", "120"])
-    _clock_widget.choice = "30"
-    clock_ui = mo.ui.anywidget(_clock_widget)
+    clock_widget = TangleSelect(["0.5", "2", "10", "30", "120"])
+    clock_widget.choice = "30"  # the constructor starts on the first option
+    clock_ui = mo.ui.anywidget(clock_widget)
     return (clock_ui,)
 
 
 @app.cell(hide_code=True)
 def _(clock_ui):
-    _minutes = float(clock_ui.value["choice"])
-    _fates = fates_at_clock(_minutes)
-    mo.vstack(
-        [
-            mo.md(f"One Calzone unit lasts **{_minutes:g} minutes**. Choose a value from the list (the dose study uses 30, 60 and 120):"),
-            clock_ui,
-            mo.md(
-                f"After eight hours, share of cells with each fate on: survival **{_fates['Survival']:.3f}**, apoptosis **{_fates['Apoptosis']:.3f}**, "
-                f"necrosis (NonACD) **{_fates['NonACD']:.3f}**."
-            ),
-        ]
+    clock_minutes = float(clock_ui.value["choice"])
+    clock_fates = fates_at_clock(clock_minutes)
+    mo.md(
+        f"One Calzone unit lasts {clock_ui} minutes (choose from the list; the dose study uses 30, 60 and 120). "
+        f"After eight hours, share of cells with each fate on: survival **{clock_fates['Survival']:.3f}**, "
+        f"apoptosis **{clock_fates['Apoptosis']:.3f}**, necrosis (NonACD) **{clock_fates['NonACD']:.3f}**."
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -557,21 +700,16 @@ def _():
     mo.md(r"""
     ## Chapter 8: how we know
 
-    A check is a small test in the repository. It compares the model with an answer found another way. Here is the start of
-    one check's file, read from the
-    repository. In the first lines below, the part after 'f =' is the formula, and 0.5626781 is the value it should produce. The check
-    fails if the model departs
-    from that value.
+    A check is a small test in the repository. It compares the model with an answer found another way. Below is the start
+    of one check's file, read from the repository. The excerpt ends with the formula, f = (NFKB_nuc/Kv)/NFKB_total, and
+    the value it should give, 0.5626781. The check fails if the model departs from that value.
     """)
-    return
 
 
 @app.cell(hide_code=True)
 def _():
-    _case = (ROOT / "checks/boolean/pair-nfkb-analytic/case.yaml").read_text()
-    _head = "\n".join(_case.splitlines()[:3])
-    mo.md(f"```yaml\n{_head}\n```\n\nThe full file is `checks/boolean/pair-nfkb-analytic/case.yaml`.")
-    return
+    case_head = "\n".join((ROOT / "checks/boolean/pair-nfkb-analytic/case.yaml").read_text().splitlines()[:3])
+    mo.md(f"```yaml\n{case_head}\n```\n\nThe full file is `checks/boolean/pair-nfkb-analytic/case.yaml`.")
 
 
 @app.cell(hide_code=True)
@@ -580,66 +718,40 @@ def _():
     ## Chapter 9: what we found
 
     The dose study held cells in TNF at a set occupancy (the share of receptors holding TNF), and counted how many were
-    alive 24 hours later. Rows are the
-    held occupancy, in order from 0.005 to 1 (the most the model allows). Columns are the death clock in minutes per unit: 30,
-    60 or 120. Each number is the share of cells alive after 24 hours, with NF-κB working. A cell is alive when neither
-    death flag is on. A death flag marks apoptosis or necrosis in a cell's final state; this is not the survival switch of
-    chapter 5. The top-left cell is selected at first. Pick a cell to see its survival over the first day, and
-    switch NF-κB between working (intact) and blocked (knocked out).
+    alive 24 hours later. In the grid, rows are the held occupancy, from 0.005 at the top to 1 (the most the model allows)
+    at the bottom, and columns are the death clock in minutes per unit: 30, 60 or 120. Each number is the percentage of
+    cells alive after 24 hours. A cell is alive when neither death flag is on. A death flag marks apoptosis or necrosis in a
+    cell's final state; this is not the survival switch of chapter 5.
+
+    Use the three controls in the sentence below to choose an occupancy, a death clock, and whether NF-κB is working
+    (intact) or blocked (knocked out). The grid switches with NF-κB, the orange outline marks your choice, and the curve
+    shows that cell's survival over the first day.
     """)
-    return
 
 
 @app.cell
 def _():
-    _points = dose_points()
-    occupancies = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1]
-    clocks = [30, 60, 120]
-    grid = np.array(
-        [[pick(_points, o, "intact", m)["alive_24h"] for m in clocks] for o in occupancies]
-    )
-    heat_ui = mo.ui.anywidget(
-        HeatmapSelect(
-            grid,
-            x_range=(0, 3),
-            y_range=(0, 8),
-            x_label="death clock: columns are 30, 60 and 120 minutes per unit",
-            y_label="held TNF occupancy: rows from 0.005 to 1",
-            cell_width=60,
-            cell_height=34,
-        )
-    )
-    arm_ui = mo.ui.anywidget(TangleChoice(["intact", "knocked_out"]))
-    return arm_ui, clocks, grid, heat_ui, occupancies
+    occupancy_ui = mo.ui.anywidget(TangleSelect(OCCUPANCY_LABELS))
+    dose_clock_ui = mo.ui.anywidget(TangleSelect([str(m) for m in CLOCKS]))
+    arm_ui = mo.ui.anywidget(TangleChoice(list(ARM_OF)))
+    return arm_ui, dose_clock_ui, occupancy_ui
 
 
 @app.cell(hide_code=True)
-def _(arm_ui, clocks, heat_ui, occupancies):
-    _row = heat_ui.value["pinned_row"]
-    _col = heat_ui.value["pinned_col"]
-    _row = 0 if _row is None else int(_row)
-    _col = 0 if _col is None else int(_col)
-    _occ = occupancies[_row]
-    _min = clocks[_col]
-    _arm = arm_ui.value["choice"]
-    _point = pick(dose_points(), _occ, _arm, _min)
-    _fig, _ax = plt.subplots(figsize=(7, 3))
-    _ax.plot(range(len(_point["survival_curve_hourly"])), [100 * v for v in _point["survival_curve_hourly"]], color="#2b6cb0")
-    _ax.set_xlabel("hours after TNF is applied")
-    _ax.set_ylabel("cells alive, %")
-    _ax.set_ylim(0, 100)
+def _(arm_ui, dose_clock_ui, occupancy_ui):
+    dose_occupancy = OCCUPANCIES[OCCUPANCY_LABELS.index(occupancy_ui.value["choice"])]
+    dose_minutes = int(dose_clock_ui.value["choice"])
+    dose_arm = ARM_OF[arm_ui.value["choice"]]
+    dose_alive = pick(dose_points(), dose_occupancy, dose_arm, dose_minutes)["alive_24h"]
     mo.vstack(
         [
-            heat_ui,
-            arm_ui,
             mo.md(
-                f"Occupancy **{_occ}**, death clock **{_min} minutes per unit**, NF-κB **{'working' if _arm == 'intact' else 'blocked'}**: "
-                f"**{100 * _point['alive_24h']:.1f}** of every 100 cells are alive after 24 hours."
+                f"Held occupancy {occupancy_ui}, death clock {dose_clock_ui} minutes per unit, NF-κB {arm_ui}: "
+                f"**{100 * dose_alive:.1f}** of every 100 cells are alive after 24 hours."
             ),
-            _fig,
+            dose_figure(dose_occupancy, dose_minutes, dose_arm),
         ]
     )
-    return
 
 
 @app.cell(hide_code=True)
@@ -650,7 +762,6 @@ def _():
     Put the five sentences of the model's story in order, from the field to the clock. The answer key compares your order
     with the one the chapter uses.
     """)
-    return
 
 
 @app.cell
@@ -666,81 +777,43 @@ def _():
 
 @app.cell(hide_code=True)
 def _(story_ui):
-    _in_order = list(story_ui.value["value"]) == STORY_ORDER
+    story_in_order = list(story_ui.value["value"]) == STORY_ORDER
     mo.vstack(
         [
             story_ui,
             mo.md(
-                "The story is in the right order." if _in_order
+                "The story is in the right order." if story_in_order
                 else "Not yet. The field comes first, then the receptors, then NF-κB, then the fate network, then the clock."
             ),
         ]
     )
-    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Check the numbers
+
+    The headline numbers the beginners chapters quote are pinned to values the model must reproduce. The button below
+    re-runs those checks against the model as it is now. The first run can take several seconds, and it stops with an
+    error if any number has drifted.
+    """)
 
 
 @app.cell
 def _():
-    # Pinned checks. Fixed inputs only: no widget is read here, so a reader's first drag cannot change them.
-    # Each number is one the beginners pages quote.
+    check_ui = mo.ui.run_button(label="Check the numbers")
+    check_ui
+    return (check_ui,)
 
-    # Chapter 2: the receptor-to-enzyme distances, from the fate network's rules.
-    _nodes, _edges = fate_graph()
-    assert steps_between(_edges, "TNFR", "CASP8") == 2
-    assert steps_between(_edges, "TNFR", "NFkB") == 4
 
-    # Chapter 3: the free-spreading puff at 40 micrometres peaks near 29 times Kd, about 4 seconds after release.
-    _times = np.arange(0.01, 60.0, 0.01)
-    _curve = tnf_from_puff_um(40.0, _times) / KD_UM
-    assert abs(_curve.max() - 29.3) < 0.5, _curve.max()
-    assert abs(_times[int(np.argmax(_curve))] - 3.9) < 0.2
-
-    # Chapter 4: the protein model, with TNF_R = 1, in one-second steps.
-    _fine = nfkb_trajectory(1.0, points_per_hour=3600)
-    _t, _f = _fine["t"], _fine["f"]
-    assert abs(_f[0] - 0.0077) < 1e-4, _f[0]
-    _peak = first_peak_index(_f)
-    assert abs(_f[_peak] - 0.933) < 5e-4, _f[_peak]
-    assert abs(_t[_peak] / 60.0 - 23.7) < 0.1, _t[_peak] / 60.0
-    assert abs(half_rise_time(_t, _f) - 337.0) <= 2.0, half_rise_time(_t, _f)
-    assert abs(_f[-1] - 0.281) < 1e-3, _f[-1]
-    _second = _peak + 1 + first_peak_index(_f[_peak + 1:])
-    assert abs(_f[_second] - 0.428) < 5e-3, _f[_second]
-    assert abs(_t[_second] / 60.0 - 135.0) < 2.0, _t[_second] / 60.0
-    _hourly = [float(_f[int(np.argmin(abs(_t - h * 3600.0)))]) for h in (2, 3, 4, 5)]
-    for _got, _want in zip(_hourly, (0.351, 0.209, 0.318, 0.265)):
-        assert abs(_got - _want) < 2e-3, (_got, _want)
-    _a20_half = half_rise_time(_t, _fine["A20"])
-    _f_half = half_rise_time(_t, _f)
-    assert abs((_a20_half - _f_half) - 2107.0) <= 3.0, _a20_half - _f_half
-
-    # Chapter 5: the fate network at the two ends of the NF-κB input.
-    _off = fates_at_nfkb_input(0.0)
-    _on = fates_at_nfkb_input(1.0)
-    assert abs(_off["Apoptosis"] - 0.910) < 1.5e-3 and abs(_off["NonACD"] - 0.090) < 1.5e-3, _off
-    assert abs(_on["Survival"] - 0.014) < 1.5e-3 and abs(_on["Apoptosis"] - 0.950) < 1.5e-3, _on
-    assert abs(_on["NonACD"] - 0.032) < 1.5e-3, _on
-
-    # Chapter 6: the whole model after ten minutes.
-    _run = whole_model_after(10)
-    assert abs(_run["nfkb_fraction"] - 0.70013) < 1e-4, _run["nfkb_fraction"]
-    assert abs(_run["tnf_um"] / KD_UM - 10.0) < 0.01, _run["tnf_um"] / KD_UM
-    assert abs(_run["receptor_occupancy"] - 10.0 / 11.0) < 1e-4
-    assert all(_run["fates"][k] == 0.0 for k in ("Survival", "Apoptosis", "NonACD"))
-
-    # Chapter 7: the death clock at 30 minutes per unit, from the tutorial's own settings.
-    _clock = fates_at_clock(30.0)
-    assert abs(_clock["Survival"] - 0.024) < 1.5e-3 and abs(_clock["Apoptosis"] - 0.683) < 1.5e-3, _clock
-    assert abs(_clock["NonACD"] - 0.394) < 1.5e-3, _clock
-
-    # Chapter 9: the dose study's data.
-    _points = dose_points()
-    assert len(_points) == 102
-    assert abs(pick(_points, 0.005, "intact", 30)["alive_24h"] - 0.9376) < 1e-4
-    assert abs(pick(_points, 1, "knocked_out", 120)["alive_24h"] - 0.1378) < 1e-3
-
+@app.cell(hide_code=True)
+def _(check_ui, script_mode):
+    # Script mode runs the checks without the button, so a test can require the sentinel line below.
+    mo.stop(not (script_mode or check_ui.value))
+    check_headline_numbers()
     print("beginners: every check verified")
-    return
+    mo.md("Every check passed: the notebook agrees with the documentation.")
 
 
 if __name__ == "__main__":

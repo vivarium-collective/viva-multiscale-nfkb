@@ -98,8 +98,8 @@ difference. The distance study uses a 90% interval within 5 cells in 100.
 **Interferon-γ.** An inflammatory signal that makes cells more sensitive to TNF. Used in one published experiment the
 model cites.
 
-**Knocked out.** Blocked on purpose: NF-κB cannot protect the cell. In the notebook's controls it is named
-`knocked_out`.
+**Knocked out.** Blocked on purpose: NF-κB cannot protect the cell. In the notebook's controls it is labelled
+`blocked`.
 
 **MaBoSS.** The simulator that runs the fate network.
 
