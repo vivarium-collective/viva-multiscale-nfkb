@@ -100,7 +100,8 @@ and fate layers on their own, with TNF held on.
     reading, not a result.
   - Each pairing followed 1,890 cells for a simulated day on each side; the distance side took 378 runs of 270 cells
     on compose-api. Cells only read the TNF around them and never change it, so each run replays the TNF its ring
-    sees in one day-long run of the field, the same simulation machinery the fading baths use.
+    sees in one day-long run of the field, the same simulation machinery the fading baths use. Its pairings and
+    findings are recorded as a study in the workbench, next to the dose study's.
 - **After that: many cells on one field.** Each cell has its own signalling and fate models. Taking up TNF lets
   neighbours shade one another, which turns a set of cells into a tissue. The machinery comes first; uptake follows
   once the exposure studies show how dose alone acts.

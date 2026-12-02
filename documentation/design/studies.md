@@ -190,8 +190,9 @@ and knocked out:
   fares as in its bath within the margin. The 20 configurations near the ceiling are among them, and there
   equivalence says little about timing (decision 58): in 16 of the 20 the death ratio is below 1 (0.58 to 0.95), the
   same lean as below, so the map does not show that space acts only through dose there.
-- **The other 13 are all close to the bolus at strong exposure,** at bolus size 100 for the 100 and 300 µm cells, and
-  at bolus size 10 for the 100 µm cell at 30 and 60 min per unit with NF-κB intact.
+- **The other 13 are all close to the bolus at strong exposure,** at bolus size 100 for the 100 and 300 µm cells (all
+  12 but the 300 µm cell at 60 min per unit knocked out, which is equivalent), and at bolus size 10 for the 100 µm cell
+  at 30 and 60 min per unit with NF-κB intact.
 - **In all 13, the cell beside the bolus survives more than in its bath,** by 0.032 to 0.070. The 6 different ones are
   detected differences, but each one's 90% interval also reaches past the 0.05 margin, so none is shown to matter by
   decision 40's measure. The 7 inconclusive ones lean the same way: their intervals lie wholly above zero and also
@@ -202,6 +203,11 @@ and knocked out:
   8 with NF-κB intact, and at the 100 µm cell with bolus size 100 its differences are 0.032 to 0.046 against 0.051 to
   0.070. So the effect does not seem to need NF-κB. No test of the difference between the arms was fixed in advance
   (see [the scientific test](#the-scientific-test)), so this is a reading, not a verdict.
+
+The study lives in the workspace as `workspace/investigations/tnf-fate-in-space/studies/s3-distance/`. Its
+`study.yaml` holds the design, the run and its findings, which the workbench shows beside the dose study's.
+`distance_study.py` builds and summarizes it, and `dispatch.py` submits its runs to compose-api and collects their
+results.
 
 ### How the distance results were checked
 
