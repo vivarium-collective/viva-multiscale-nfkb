@@ -29,12 +29,12 @@ depends on.
 The checks are grouped by piece: the protein model, the field, the fate network, and the joins between them. Every layer
 and every coupling built so far has a check.
 
-The checks are scored by compose-api's own scorer, the service BioSimulations runs for these models. The checks run from
-a local copy of compose-api, so anyone can repeat them.
+The checks are scored by compose-api's own scorer. compose-api is the project that runs these models as composites. The
+checks run from a local copy of it, so anyone with that copy can repeat them.
 
 ## What checks cannot tell us
 
-A check shows that the model computes what it was designed to compute. It does not show that the design matches
+A check shows that the model computes what the check asks for. It does not show that the design matches
 biology. Two examples from this model:
 
 - The fate network does not yet reproduce the experimental finding that cells with working NF-κB mostly survive TNF
@@ -47,9 +47,9 @@ The checks protect against errors in the code. The biology is a separate questio
 
 - A check compares the model with an answer found another way.
 - Each check has a broken copy that must fail.
-- Passing the checks shows the code is right. It does not show the design matches biology.
+- Passing the checks shows the code computes what the checks ask. It does not show the design matches biology.
 
-Try it: chapter 8 of the notebook shows one real check file, and what changes when one value in it is altered.
+Try it: chapter 8 of the notebook shows the start of one real check file, the same file described above.
 
 *Where these numbers come from:* the check design is in `documentation/verification/index.md`, and the rule that every
 layer and coupling has a check is in `documentation/design/architecture.md`. The walk-through of one check, with the

@@ -16,6 +16,6 @@ counterpart in the rest of the documentation.
 | 8, how we know | {doc}`../verification/index`, {doc}`../tutorials/01-checks` |
 | 9, what we found | {doc}`../findings`, {doc}`../design/studies` |
 
-The {doc}`../getting-started` page covers running the model from the command line, and the workbench in a browser. The
+The {doc}`../getting-started` page covers running the model from the command line, and the workbench (the dashboard for studies and runs) in a browser. The
 {doc}`../design/roadmap` lists what is planned and what is not yet built. The {doc}`../reference/glossary` is the technical
 word list, and {doc}`../reference/bibliography` holds the sources.

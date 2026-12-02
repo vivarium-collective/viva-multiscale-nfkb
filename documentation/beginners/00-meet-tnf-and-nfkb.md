@@ -2,7 +2,7 @@
 
 **The question this chapter answers:** what are the two molecules the whole model is about, and what do they do?
 
-Read this chapter first. Chapters 1 to 11 use TNF and NF-κB constantly, and each one assumes you know what they are.
+Read this chapter first. Most later chapters use TNF and NF-κB, and assume you know what they are.
 
 ## Some words first
 
@@ -16,6 +16,8 @@ A few words come up again and again, so here they are in one place. Each is also
   of RNA. **Translation** reads that messenger and builds the protein from it.
 - A **receptor** is a protein on the cell's surface. It catches a signal molecule from outside, and passes a message
   to the inside of the cell.
+- An **inhibitor** is a protein that binds to another protein and stops it working.
+- The **death machinery** is the set of proteins inside a cell that take it apart when it dies.
 
 ## TNF: a message between cells
 
@@ -30,13 +32,13 @@ step:
 2. A TNF molecule has three identical parts, so it can grip up to three receptors at once.
 3. When several receptors are pulled together into a cluster, the cluster starts a signal inside the cell.
 
-The signal does not lead to one outcome. Depending on the cell and what else is going on, it can start the cell's
-protective programme, which runs through NF-κB, or it can start the cell's death. That is why TNF is interesting, and
-why the model needs to represent the race between the two (chapter 2).
+The signal does not lead to one outcome. It starts more than one process at once: a protective route through NF-κB, and
+the death machinery. Which one wins depends on timing and amount. That race is what the model is about (chapter 2).
 
 Two numbers from the model matter here. TNF is measured as a concentration, in micromolar (µM), which is one millionth
-of a mole per litre. How strongly a receptor holds TNF is measured by the dissociation constant, 19 picomolar, which is
-0.000019 µM. At that strength, half of the receptors are holding TNF when the TNF level is 19 picomolar.
+of a mole per litre. How tightly a receptor holds TNF is measured by the **dissociation constant**, written K_d. For
+TNFR1 it is 19 picomolar, which is 0.000019 µM. That is the TNF level at which half of the receptors are holding a TNF
+molecule. A smaller K_d means a tighter grip.
 
 ## NF-κB: a switch that reads genes
 
@@ -54,13 +56,13 @@ When TNF arrives, the signal releases NF-κB:
 
 1. The receptor's signal activates an enzyme complex called **IKK**.
 2. IKK marks IκBα for destruction, and the inhibitor is destroyed.
-3. Free NF-κB moves into the nucleus.
-4. In the nucleus, NF-κB switches on a set of genes. Some of them make protective proteins, such as cFLIP and BCL2,
-   which block the cell's death machinery. Others make IκBα and a protein called A20, which act as brakes on NF-κB
-   itself.
+3. Free NF-κB, meaning NF-κB not bound to IκBα, moves into the nucleus.
+4. In the nucleus, NF-κB switches on a set of genes. Some of them are **protective genes**: they make proteins, such as
+   cFLIP and BCL2, that help the cell survive by blocking its death machinery. Others make IκBα and a protein called
+   A20, which switches IKK off. Both act as brakes on NF-κB itself.
 
-So NF-κB is the cell's survival signal. Its protective genes must be transcribed and translated before the death
-machinery finishes. That takes tens of minutes, which is why timing matters (chapter 2).
+So in the model, NF-κB is the protective route. Its protective genes must be transcribed and translated before the
+death machinery finishes. That takes tens of minutes, which is why timing matters (chapter 2).
 
 ## What the model simplifies
 
@@ -80,6 +82,7 @@ fraction in each.
 *Where these facts come from:* the description of TNF, its receptor and the three programmes is in
 `documentation/science/biology.md`. The receptor's binding strength (19 picomolar) is from Grell et al. (1998), and TNF's
 spreading rate from Wu et al. (2011); both are in `documentation/reference/bibliography.md`. The NF-κB steps come from the
-published model of Lipniacki et al. (2004), in `documentation/science/lipniacki-model.md`, and from the review of the
-NF-κB module by Hoffmann et al. (2002), also in the bibliography. The death-versus-survival timing is from Micheau and
+published model of Lipniacki et al. (2004), in `documentation/science/lipniacki-model.md`, and from Hoffmann et al. (2002), a research article on the
+NF-κB signalling module, also in the bibliography. The protective genes cFLIP and BCL2 are described in
+`documentation/science/biology.md` and `documentation/science/calzone-network.md`. The death-versus-survival timing is from Micheau and
 Tschopp (2003) and Lee et al. (2016), in the same list.

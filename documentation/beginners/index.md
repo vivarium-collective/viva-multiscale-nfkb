@@ -1,11 +1,11 @@
 # For beginners
 
 This section explains the whole model from the beginning, in plain English. You do not need biology or modelling
-experience beyond knowing that cells are alive and can die. Every technical word is explained where it first appears,
+experience beyond knowing that cells are alive and can die. Technical words are explained where they first appear,
 and again in the {doc}`word list <words>`.
 
-You can read it in order, and you do not need to leave it to follow anything. Each chapter ends with what to remember,
-and a short note on where its numbers come from, for anyone who wants to check them.
+You can read it in order, and you do not need to leave it to follow anything. Chapters 0 to 10 each end with what to remember,
+and a short note on where their numbers come from, for anyone who wants to check them.
 
 The chapters, in order:
 
@@ -17,7 +17,7 @@ The chapters, in order:
 - **Chapter 4, NF-κB waves:** the protein that protects the cell, and why it rises and falls in waves.
 - **Chapter 5, the fate network:** how a network of on-and-off switches gives the cell's likely fate.
 - **Chapter 6, joining the three:** how the three pieces pass numbers along.
-- **Chapter 7, the death clock:** the one setting nobody knows, and why the studies try a range of values.
+- **Chapter 7, the death clock:** the setting nobody knows well, and why the studies try a range of values.
 - **Chapter 8, how we know:** how each piece is checked against an independent answer.
 - **Chapter 9, what we found:** the four main results, in plain terms, and what is still open.
 - **Chapter 10, talking it through:** short explanations to give a colleague, and the questions they will ask.

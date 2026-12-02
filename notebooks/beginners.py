@@ -60,7 +60,7 @@ with app.setup:
 
     CHAIN_ORDER = [
         "TNF binds its receptor",
-        "The receptor's relay proteins activate IKK",
+        "The receptor's relay proteins activate IKK, an enzyme complex",
         "IKK marks IκBα for destruction",
         "NF-κB is freed and enters the nucleus",
         "NF-κB switches on protective genes",
@@ -69,9 +69,9 @@ with app.setup:
     STORY_ORDER = [
         "The field spreads TNF from its source, so a cell further away gets less, and later",
         "Receptors catch TNF in proportion to how much is nearby",
-        "NF-κB rises and falls in damped waves inside the cell",
-        "A network of on-off switches turns the signal into probabilities for three fates",
-        "The death clock sets how fast the race runs in real time",
+        "NF-κB rises and falls inside the cell, in waves that shrink each time",
+        "A network of on-off switches turns the signal into shares of cells in three fates",
+        "The death clock sets how many minutes one unit of the fate network lasts",
     ]
 
 
@@ -207,12 +207,12 @@ def _():
     mo.md(r"""
     # For beginners: the model, one chapter at a time
 
-    This notebook follows the beginners section of the documentation, chapter for chapter. Each chapter has a few
-    controls. Move a slider or press play, and read the sentence under it. Nothing here needs to be installed beyond
+    This notebook follows the beginners section of the documentation, chapter for chapter. Most chapters have a
+    control. Move a slider or press play, and read the sentence under it. Install the project and its notebook tools first (see the run guide). After that, nothing else is needed beyond
     the project itself.
 
     A word on the numbers: every number in a chapter comes from a computation run in this notebook, or from the
-    repository's own data. The last cell checks the key numbers again, so you can see that the notebook still agrees
+    repository's own data, or from a published value the chapter cites. The last cell checks the headline numbers, so you can see that the notebook still agrees
     with the documentation.
     """)
     return
@@ -223,13 +223,14 @@ def _():
     mo.md(r"""
     ## Chapter 0: meet TNF and NF-κB
 
-    **TNF** is a message that cells send each other. Immune cells release it during inflammation, and it reaches a cell
-    through the cell's TNFR1 receptors.
+    **TNF** is a message that cells send each other. Immune cells release it during inflammation (the body's response to injury or infection), and it reaches a cell
+    through TNFR1, a receptor: a protein on the cell's surface that catches a signal and passes it inside.
 
-    **NF-κB** is a protein that switches genes on. In a resting cell it is held outside the nucleus, bound to an
+    **NF-κB** is a protein that switches genes on. A gene is a stretch of DNA that carries the instructions for one protein.
+    In a resting cell it is held outside the nucleus (the compartment that holds the DNA), bound to an
     inhibitor called IκBα. After TNF arrives, the inhibitor is destroyed, and NF-κB moves into the nucleus, where it
-    switches on protective genes. Flip the switch below to see the two states, and the share of NF-κB that is inside
-    the nucleus in each.
+    switches on protective genes, which help the cell survive TNF. Choose a state below. "After TNF" uses the model's maximum TNF input. The
+    share of NF-κB that is free (not bound to IκBα) and inside the nucleus in each.
     """)
     return
 
@@ -246,14 +247,14 @@ def _(state_ui):
         _f = nfkb_trajectory(0.0)["f"][0]
         _words = (
             "NF-κB is held outside the nucleus by IκBα, and no protective genes are being switched on. "
-            f"About **{100 * _f:.2f}%** of NF-κB is free and inside the nucleus."
+            f"About **{100 * _f:.2f}%** of NF-κB is free (not bound to IκBα) and inside the nucleus."
         )
     else:
         _f = nfkb_trajectory(1.0)["f"][24]
         _words = (
             "IκBα has been destroyed, and NF-κB has flooded into the nucleus. "
-            f"Twenty-four minutes after TNF arrives, **{100 * _f:.0f}%** of NF-κB is inside the nucleus, "
-            "its first peak."
+            f"Twenty-four minutes after TNF arrives at the model's maximum input, **{100 * _f:.0f}%** of NF-κB is inside the nucleus, "
+            "the highest point of the first wave."
         )
     mo.vstack([state_ui, mo.md(_words)])
     return
@@ -264,7 +265,8 @@ def _():
     mo.md(r"""
     ## Chapter 1: the big picture
 
-    The model has three pieces. Here, one slider walks through the first two hours after TNF arrives at a cell.
+    The model has three pieces: the field that carries TNF, the protein model inside the cell, and the fate network, which turns the signals into the share of cells in each fate.
+    Here, one slider walks through the first two hours after TNF arrives at a cell, at the model's maximum TNF input.
     Press play, or drag the slider, and watch NF-κB's nuclear fraction, which is the share of NF-κB inside the nucleus.
     """)
     return
@@ -295,8 +297,9 @@ def _():
     mo.md(r"""
     ## Chapter 2: TNF and cell fate
 
-    Put the steps of the survival chain in order. Drag a step up or down. The check underneath uses the order from the
-    biology chapter.
+    Put the steps of the survival chain in order, from the first to the last. The survival chain is the protective side of
+    the race: NF-κB's protective genes against the death machinery. Drag a step up or down until the list reads
+    in the order the cell follows it.
     """)
     return
 
@@ -330,9 +333,9 @@ def _():
     _caspase_steps = steps_between(_edges, "TNFR", "CASP8")
     _nfkb_steps = steps_between(_edges, "TNFR", "NFkB")
     mo.md(
-        f"In the fate network, counting arrows from the receptor: the death enzyme caspase-8 is **{_caspase_steps}** "
-        f"steps away, and NF-κB is **{_nfkb_steps}** steps away. The death signal is closer to the receptor, "
-        "which is part of why it often wins the race (chapter 9)."
+        f"In the fate network, counting arrows from the receptor (a step is one arrow in the wiring): the death enzyme "
+        f"caspase-8 is **{_caspase_steps}** steps away, and NF-κB is **{_nfkb_steps}** steps away. The death signal is "
+        "closer to the receptor, so in this model it wins the race more often (chapter 9 shows what that does to survival)."
     )
     return
 
@@ -342,9 +345,10 @@ def _():
     mo.md(r"""
     ## Chapter 3: how TNF arrives
 
-    Move the cell's distance from the TNF source, and the time since release. The curve shows how much TNF reaches
-    the cell, and the occupancy is the fraction of its receptors holding a TNF molecule. The dashed line is the level
-    the whole box settles to, ten times the dissociation constant.
+    Move the cell's distance from a puff of TNF released at the source (in micrometres, µm, a thousandth of a millimetre), and the time since release. The curve shows how
+    much TNF reaches the cell, in multiples of the dissociation constant, K_d: the TNF level at which half the receptors
+    hold TNF. Occupancy is the fraction of receptors holding a TNF molecule. The dashed line is the level the full box, with walls,
+    settles to: ten times K_d. This curve has no walls, so it fades after its peak.
     """)
     return
 
@@ -370,11 +374,13 @@ def _(distance_ui, seconds_ui):
     _ax.axhline(10, color="grey", linestyle="--", linewidth=1)
     _ax.axvline(_s, color="#c05621", linewidth=1)
     _ax.set_xlabel("seconds since release")
-    _ax.set_ylabel("TNF, in units of Kd")
+    _ax.set_ylabel("TNF, as a multiple of K_d")
     _ax.set_title(f"TNF at {_d:.0f} µm from the source")
     mo.vstack(
         [
+            mo.md("**Distance from the source**"),
             distance_ui,
+            mo.md("**Seconds since release**"),
             seconds_ui,
             mo.md(
                 f"At {_d:.0f} µm and {_s:.0f} s: TNF is **{_now / KD_UM:.1f}** times the dissociation constant, so "
@@ -391,8 +397,8 @@ def _():
     mo.md(r"""
     ## Chapter 4: NF-κB waves
 
-    Set how much TNF the receptors see, from 0 (none) to 1 (every receptor holding TNF). Then press play. The model
-    is run for six hours, and the orange marker follows the minute you pick.
+    Set TNF_R, the model's TNF input to the receptors, from 0 (none) to 1 (the most the model allows). Then press play.
+    Each rise and fall is a wave. The model is run for six hours, and the orange marker follows the minute you pick.
     """)
     return
 
@@ -419,7 +425,9 @@ def _(tnf_ui, wave_ui):
     _ax.set_ylim(0, 1)
     mo.vstack(
         [
+            mo.md("**TNF_R, the TNF input (0 = none, 1 = the most the model allows)**"),
             tnf_ui,
+            mo.md("**Minute after TNF arrives**"),
             wave_ui,
             mo.md(f"At minute {_minute}: f = **{_traj['f'][_minute]:.3f}**, with TNF_R = **{float(tnf_ui.value['amount']):.2f}**."),
             _fig,
@@ -433,10 +441,13 @@ def _():
     mo.md(r"""
     ## Chapter 5: the fate network
 
-    The knob sets how much of the NF-κB signal the fate network receives, from 0 (none) to 1 (all of it). The graph
-    shows the network: each dot is a switch, and each arrow means one switch's rule reads the other. The three numbers
-    are the chances of each fate after 40 Calzone units, from 20,000 simulated cells. The numbers are shares of cells,
-    and they can overlap (chapter 5 explains why).
+    Drag the knob to set NF-κB's nuclear fraction, f (chapter 4), the input the fate network receives: from 0 (none) to 1 (all of
+    it). The graph shows only the network's wiring, and it does not change with the knob. Each dot is a switch, and an arrow from
+    one dot to another means the second switch's rule reads the first. The three numbers are shares of 20,000 simulated
+    cells with each fate on, after 40 Calzone units. A Calzone unit is the network's own unit of time. This table uses Calzone's
+    own published rates, with no clock (chapter 7 links the clock to minutes). A cell can carry both
+    the apoptosis and the necrosis switch on, so the shares can overlap. Apoptosis is orderly cell death; necrosis, here
+    NonACD, is cell death by bursting.
     """)
     return
 
@@ -457,7 +468,7 @@ def _(knob_ui):
         [
             knob_ui,
             mo.md(
-                f"NF-κB input **f = {_f:.2f}**. Chances of each fate: survival **{_fates['Survival']:.3f}**, "
+                f"NF-κB input **f = {_f:.2f}**. Share of cells with each fate on: survival **{_fates['Survival']:.3f}**, "
                 f"apoptosis **{_fates['Apoptosis']:.3f}**, necrosis (NonACD) **{_fates['NonACD']:.3f}**."
             ),
         ]
@@ -477,8 +488,10 @@ def _():
     mo.md(r"""
     ## Chapter 6: joining the three
 
-    The whole model is run for ten minutes, once. The table follows one cell along the chain: the TNF at the cell,
-    the receptor occupancy it causes, NF-κB's nuclear fraction, and the chances of each fate.
+    The whole model is run for ten minutes, once. No cell has switched a fate on yet at that point, so the three fate shares
+    are zero. The table follows one cell along the chain: the TNF at the cell,
+    the receptor occupancy it causes, NF-κB's nuclear fraction, and the share of cells with each fate on. Concentrations
+    are in micromolar (µM), a millionth of a mole per litre.
     """)
     return
 
@@ -492,11 +505,11 @@ def _():
         | Link in the chain | Value after 10 minutes |
         |---|---|
         | TNF at the cell | {_run['tnf_um']:.6f} µM, which is **{_kd_times:.1f}** times the dissociation constant |
-        | Receptor occupancy, TNF_R | **{_run['receptor_occupancy']:.3f}** |
+        | Receptor occupancy (equal to TNF_R here) | **{_run['receptor_occupancy']:.3f}** |
         | NF-κB nuclear fraction, f | **{_run['nfkb_fraction']:.4f}** |
-        | Chance of survival | **{_run['fates']['Survival']:.3f}** |
-        | Chance of apoptosis | **{_run['fates']['Apoptosis']:.3f}** |
-        | Chance of necrosis (NonACD) | **{_run['fates']['NonACD']:.3f}** |
+        | Share with survival on | **{_run['fates']['Survival']:.3f}** |
+        | Share with apoptosis on | **{_run['fates']['Apoptosis']:.3f}** |
+        | Share with necrosis (NonACD) on | **{_run['fates']['NonACD']:.3f}** |
         """
     )
     return
@@ -507,8 +520,9 @@ def _():
     mo.md(r"""
     ## Chapter 7: the death clock
 
-    Choose how many minutes one Calzone unit lasts. The table gives the fates after eight hours. The setting matters
-    because the fate network has no seconds of its own (chapter 7 explains the choice).
+    The fate network has no seconds of its own, so its unit, the Calzone unit, needs a length. This setting says how many
+    minutes one unit lasts. The protective genes keep their speed in real seconds, so the setting changes how fast the death
+    machinery runs. The sentence below gives the share of cells with each fate on after eight hours.
     """)
     return
 
@@ -527,10 +541,10 @@ def _(clock_ui):
     _fates = fates_at_clock(_minutes)
     mo.vstack(
         [
-            mo.md(f"One Calzone unit lasts **{_minutes:g} minutes**. Click the value to choose another:"),
+            mo.md(f"One Calzone unit lasts **{_minutes:g} minutes**. Choose a value from the list (the dose study uses 30, 60 and 120):"),
             clock_ui,
             mo.md(
-                f"After eight hours: survival **{_fates['Survival']:.3f}**, apoptosis **{_fates['Apoptosis']:.3f}**, "
+                f"After eight hours, share of cells with each fate on: survival **{_fates['Survival']:.3f}**, apoptosis **{_fates['Apoptosis']:.3f}**, "
                 f"necrosis (NonACD) **{_fates['NonACD']:.3f}**."
             ),
         ]
@@ -543,8 +557,11 @@ def _():
     mo.md(r"""
     ## Chapter 8: how we know
 
-    A check compares the model with an answer found another way. Here is one check's description, read from the
-    repository. Its expected value is the formula on the page, and the check fails if the model departs from it.
+    A check is a small test in the repository. It compares the model with an answer found another way. Here is the start of
+    one check's file, read from the
+    repository. In the first lines below, the part after 'f =' is the formula, and 0.5626781 is the value it should produce. The check
+    fails if the model departs
+    from that value.
     """)
     return
 
@@ -552,7 +569,8 @@ def _():
 @app.cell(hide_code=True)
 def _():
     _case = (ROOT / "checks/boolean/pair-nfkb-analytic/case.yaml").read_text()
-    mo.md(f"```yaml\n{_case.splitlines()[0]}\n```\n\nThe full file is `checks/boolean/pair-nfkb-analytic/case.yaml`.")
+    _head = "\n".join(_case.splitlines()[:3])
+    mo.md(f"```yaml\n{_head}\n```\n\nThe full file is `checks/boolean/pair-nfkb-analytic/case.yaml`.")
     return
 
 
@@ -561,9 +579,13 @@ def _():
     mo.md(r"""
     ## Chapter 9: what we found
 
-    The grid shows the dose study's results: rows are how much TNF the receptors hold, and columns are the death clock
-    setting. The number in each cell is the share of cells alive after one day, with NF-κB working. Pick a cell to see
-    its survival over time, and switch between NF-κB working and blocked.
+    The dose study held cells in TNF at a set occupancy (the share of receptors holding TNF), and counted how many were
+    alive 24 hours later. Rows are the
+    held occupancy, in order from 0.005 to 1 (the most the model allows). Columns are the death clock in minutes per unit: 30,
+    60 or 120. Each number is the share of cells alive after 24 hours, with NF-κB working. A cell is alive when neither
+    death flag is on. A death flag marks apoptosis or necrosis in a cell's final state; this is not the survival switch of
+    chapter 5. The top-left cell is selected at first. Pick a cell to see its survival over the first day, and
+    switch NF-κB between working (intact) and blocked (knocked out).
     """)
     return
 
@@ -611,8 +633,8 @@ def _(arm_ui, clocks, heat_ui, occupancies):
             heat_ui,
             arm_ui,
             mo.md(
-                f"Occupancy **{_occ}**, death clock **{_min} minutes per unit**, NF-κB **{_arm}**: "
-                f"**{100 * _point['alive_24h']:.1f}** of every 100 cells are alive after a day."
+                f"Occupancy **{_occ}**, death clock **{_min} minutes per unit**, NF-κB **{'working' if _arm == 'intact' else 'blocked'}**: "
+                f"**{100 * _point['alive_24h']:.1f}** of every 100 cells are alive after 24 hours."
             ),
             _fig,
         ]
@@ -625,7 +647,7 @@ def _():
     mo.md(r"""
     ## Chapter 10: talking it through
 
-    Put the five sentences of the model's story in order, from the field to the clock. The check compares your order
+    Put the five sentences of the model's story in order, from the field to the clock. The answer key compares your order
     with the one the chapter uses.
     """)
     return

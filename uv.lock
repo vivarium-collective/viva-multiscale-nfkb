@@ -1773,6 +1773,8 @@ docs = [
 ]
 notebooks = [
     { name = "marimo" },
+    { name = "matplotlib" },
+    { name = "numpy" },
     { name = "wigglystuff" },
 ]
 workbench = [
@@ -1815,6 +1817,8 @@ docs = [
 ]
 notebooks = [
     { name = "marimo", specifier = ">=0.26.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "numpy", specifier = ">=2.5.4" },
     { name = "wigglystuff", specifier = ">=0.6.3" },
 ]
 workbench = [{ name = "multiscale-nfkb", extras = ["dashboard"] }]

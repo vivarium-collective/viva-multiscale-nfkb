@@ -15,7 +15,8 @@ once. When receptors are held together in a cluster, that cluster starts the sig
 
 ## One signal, three possible fates
 
-Binding TNF does not decide the cell's fate. It starts three processes at once, and they compete.
+Binding TNF does not decide the cell's fate. It sets off competing processes: a protective one, through NF-κB, and two
+kinds of death.
 
 1. **Survival.** A chain of relay proteins ends at **NF-κB**, a protein that switches genes on when it enters the
    nucleus. NF-κB switches on protective genes, such as cFLIP and BCL2, which block the cell's self-destruction.
@@ -23,16 +24,18 @@ Binding TNF does not decide the cell's fate. It starts three processes at once, 
    activates a family of protein-cutting enzymes called **caspases**. They take the cell apart from inside while its
    outer membrane stays intact. Neighbouring cells then clear the pieces, with little inflammation.
 3. **Necrosis.** This is cell death from failure. When the caspase route is blocked, a different relay builds up
-   reactive oxygen. The cell loses its energy supply, swells and bursts, spilling its contents. The spill causes
+   reactive oxygen, chemically aggressive molecules that damage the cell's parts. The cell loses its energy supply,
+   swells and bursts, spilling its contents. The spill causes
    inflammation. In the model this is called **NonACD**, for non-apoptotic cell death.
 
 Apoptosis and necrosis differ in how the cell dies: apoptosis takes the cell apart quietly, and necrosis breaks it open.
 
 ## What decides the winner
 
-Timing and amount. The protective genes must be made before the death machinery finishes. Making a protein from a gene
-takes tens of minutes. So whether a cell survives depends on how strongly and how soon NF-κB enters the nucleus, and
-that depends on how much TNF reached the receptors, and when.
+Timing and amount. The race is between the protective genes and the death machinery. The protective genes must be made
+before the death machinery finishes. Making a protein from a gene takes tens of minutes. In the model, whether a cell
+survives depends on how strongly and how soon NF-κB enters the nucleus, and that depends on how much TNF reached the
+receptors, and when.
 
 ## What to remember
 
