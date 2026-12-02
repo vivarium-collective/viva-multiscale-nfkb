@@ -55,11 +55,14 @@ decay. Each swing is smaller than the last. Under TNF held at saturation (TNF = 
 |---|---|
 | 0 | 0.0077 |
 | 24 min | 0.933 (first peak) |
-| 65–100 min | below 0.1 |
-| 2–5 h | between about 0.2 and 0.38 |
-| from about 6 h | 0.28 (settled) |
+| about 65–100 min | below 0.1 |
+| 2 h 15 min | 0.43, a second, smaller peak |
+| 2, 3, 4 and 5 h | 0.35, 0.21, 0.32 and 0.27 |
+| about 6 h | 0.28 (close to settled) |
 
-(Measured in Study 0's runs, which record $f$ under the name `nfkb_fraction`; {doc}`../design/calibration`.)
+The second peak sits between the hourly samples, which is why the hourly values alone understate the swing. The
+first peak, the second peak, the hourly values and the 6 h value are re-derived by the pinned checks of
+`notebooks/beginners.py`; the run-level record is in {doc}`../design/calibration`.
 
 ## Volumes, total NF-κB and the fraction $f$
 
