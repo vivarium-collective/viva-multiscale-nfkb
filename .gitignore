@@ -46,3 +46,6 @@ compose/.venv/
 
 # Sphinx build output
 documentation/_build/
+
+# marimo notebook cache (notebooks/)
+__marimo__/
