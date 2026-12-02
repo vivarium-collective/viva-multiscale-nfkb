@@ -29,6 +29,12 @@ workbench, on your machine or on a compute cluster.
 ::::{grid} 1 2 2 2
 :gutter: 3
 
+:::{grid-item-card} For beginners
+:link: beginners/index
+:link-type: doc
+New here? The whole model in plain English, from the biology to the results, with an interactive notebook.
+:::
+
 :::{grid-item-card} Getting started
 :link: getting-started
 :link-type: doc
@@ -56,6 +62,13 @@ TNF, NF-κB, apoptosis and necrosis, and the published models that represent the
 
 The {doc}`reference section <reference/index>` holds the design, the mathematics and the checks behind every part of
 the model.
+
+```{toctree}
+:hidden:
+:caption: For beginners
+
+beginners/index
+```
 
 ```{toctree}
 :hidden:
