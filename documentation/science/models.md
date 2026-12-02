@@ -1,5 +1,9 @@
 # The three models
 
+**In short:** the three published models behind the pieces: the NF-κB model inside the cell (Lipniacki 2004), the
+cell-fate network (Calzone 2010), and a model of TNF binding its receptor (McMillan 2021). New to these? The
+{doc}`../beginners/index` section explains them from the beginning.
+
 ## Lipniacki 2004: the NF-κB module <span class="layer kinetic">kinetic</span>
 
 Lipniacki T, Paszek P, Brasier AR, Luxon B, Kimmel M (2004). *Mathematical model of NF-κB regulatory module.*

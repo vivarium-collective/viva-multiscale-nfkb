@@ -1,5 +1,9 @@
 # Boolean networks
 
+**In short:** a Boolean network is a set of on-or-off switches, each with a rule for when it should be on. Running it at
+random many times gives probabilities rather than one answer. New to this? {doc}`../beginners/05-fate-network` explains
+it from the beginning.
+
 The fate layer is a Boolean network. This page explains what that is and how such a network is run, which is what the
 rest of the documentation assumes when it speaks of nodes, rules, updating, attractors and rates.
 

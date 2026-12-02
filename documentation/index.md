@@ -6,6 +6,9 @@ TNF is a signalling protein that cells release during inflammation. When it reac
 at once: one leads to death, the other runs through NF-κB and protects the cell. This model follows that decision
 across three scales, from the TNF spreading through the medium to the cell's fate.
 
+New to cell biology or to modelling? Start with {doc}`beginners/index`. It explains the whole model from the beginning,
+in plain English, and each chapter says where its numbers come from.
+
 ```{image} _static/model-overview.svg
 :alt: TNF spreads from a source to a cell; receptors bind it; NF-κB responds in damped waves; the cell's fate network settles on survival, apoptosis or necrosis.
 :width: 100%
@@ -28,6 +31,12 @@ workbench, on your machine or on a compute cluster.
 
 ::::{grid} 1 2 2 2
 :gutter: 3
+
+:::{grid-item-card} For beginners
+:link: beginners/index
+:link-type: doc
+New here? The whole model in plain English, from the biology to the results, with an interactive notebook.
+:::
 
 :::{grid-item-card} Getting started
 :link: getting-started
@@ -56,6 +65,13 @@ TNF, NF-κB, apoptosis and necrosis, and the published models that represent the
 
 The {doc}`reference section <reference/index>` holds the design, the mathematics and the checks behind every part of
 the model.
+
+```{toctree}
+:hidden:
+:caption: For beginners
+
+beginners/index
+```
 
 ```{toctree}
 :hidden:

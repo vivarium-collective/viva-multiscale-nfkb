@@ -70,6 +70,12 @@ docs = [
     "sphinx-copybutton>=0.5.2",
     "sphinx-design>=0.7.0",
 ]
+notebooks = [
+    "marimo>=0.26.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "wigglystuff>=0.6.3",
+]
 workbench = ["multiscale-nfkb[dashboard]"]
 
 [tool.uv]

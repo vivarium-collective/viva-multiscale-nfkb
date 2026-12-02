@@ -62,6 +62,7 @@ A run there reproduces a run on your machine to within floating-point noise.
 
 ## Next
 
+- {doc}`beginners/index`: the model in plain English, from the biology to the results, with a notebook you can run.
 - {doc}`findings`: what the model shows so far.
 - {doc}`tutorials/index`: each part of the model on its own, then together.
 - {doc}`reference/developer`: running the checks and building this documentation.

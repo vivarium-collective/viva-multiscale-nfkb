@@ -1,5 +1,8 @@
 # Tutorials
 
+**In short:** four step-by-step tutorials, each on one part of the model, with the code and the output it gives. They use
+the vocabulary of the science and design pages. New to this? Read the {doc}`../beginners/index` section first.
+
 Each tutorial's code is a script in `documentation/tutorials/code/`, shown here as it is in the repository. The outputs
 are from running those scripts. Run them from the repository root, in the run environment:
 

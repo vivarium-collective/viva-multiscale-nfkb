@@ -1,5 +1,9 @@
 # The biology: one signal, three fates
 
+**In short:** TNF reaches a cell through its receptors and starts three competing programmes: survival through NF-κB,
+apoptosis, and necrosis. Which one wins depends on timing and amount. New to this? The
+{doc}`../beginners/02-tnf-and-fates` chapter explains it from the beginning.
+
 ## TNF
 
 Tumour necrosis factor (TNF) is a cytokine, a signalling protein that immune cells release during inflammation. It
