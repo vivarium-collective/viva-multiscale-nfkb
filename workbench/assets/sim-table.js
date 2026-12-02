@@ -26,14 +26,38 @@
     });
   }
 
+  // One status vocabulary for a run. Producers spell the same state differently (compose-api: completed; the loom bar:
+  // complete; a cloud phase: dispatching; a cancelled run: canceled, stopped), and a chip that knew only four words
+  // drew every other spelling in grey. normalizeStatus maps a spelling to its canonical status; STATUS_META gives that
+  // status its label and colours, so the same state reads the same everywhere a chip is drawn.
+  var STATUS_META = {
+    completed: { label: "completed", bg: "#dcfce7", fg: "#166534" },
+    running:   { label: "running",   bg: "#dbeafe", fg: "#1e40af" },
+    queued:    { label: "queued",    bg: "#e0e7ff", fg: "#3730a3" },
+    failed:    { label: "failed",    bg: "#fee2e2", fg: "#991b1b" },
+    cancelled: { label: "cancelled", bg: "#fef3c7", fg: "#92400e" },
+    orphaned:  { label: "orphaned",  bg: "#e5e7eb", fg: "#374151" },
+  };
+  var STATUS_ALIASES = {
+    complete: "completed", done: "completed", succeeded: "completed", success: "completed", finished: "completed",
+    canceled: "cancelled", stopped: "cancelled", cancelling: "cancelled",
+    error: "failed", timeout: "failed", out_of_memory: "failed", oom: "failed", "dispatch-failed": "failed",
+    pending: "queued", submitted: "queued", created: "queued", dispatching: "queued",
+    started: "running", in_progress: "running",
+  };
+  function normalizeStatus(status) {
+    var k = String(status == null ? "" : status).trim().toLowerCase().replace(/[\s]+/g, "_");
+    return STATUS_ALIASES[k] || k;
+  }
+  function statusMeta(status) {
+    var k = normalizeStatus(status);
+    // An unknown status is shown as its producer wrote it, in grey, never as a known state.
+    return STATUS_META[k] || { label: String(status == null ? "" : status).trim() || "?", bg: "#e5e7eb", fg: "#374151" };
+  }
   function statusChip(status) {
-    var colors = {
-      completed: ["#dcfce7", "#166534"], running: ["#dbeafe", "#1e40af"],
-      failed: ["#fee2e2", "#991b1b"], orphaned: ["#e5e7eb", "#374151"],
-    };
-    var c = colors[status] || ["#e5e7eb", "#374151"];
-    return '<span style="background:' + c[0] + ";color:" + c[1] +
-      ';padding:2px 8px;border-radius:10px;font-size:12px;">' + esc(status || "?") + "</span>";
+    var m = statusMeta(status);
+    return '<span style="background:' + m.bg + ";color:" + m.fg +
+      ';padding:2px 8px;border-radius:10px;font-size:12px;">' + esc(m.label) + "</span>";
   }
 
   function emitterPill(t) {
@@ -376,6 +400,16 @@
         'title="Reproduce this run — replays its recorded manifest exactly, as a brand-new run">↻ Re-run simulation</button>' : "",
       "Replay this run's exact manifest");
 
+    // --- SHARE ---
+    // 🔓 Make public — a remote run whose backend lets its owner change who may read it (`visibility`: compose-api,
+    // where a signed-in person's runs are private to them by default). POST /api/remote-run-visibility; the
+    // delegated handler (_onMakePublicClick) reads the id from the <tr> and confirms first. Making it private again
+    // is the CLI's (`compose-api simulations visibility <id> private`); the route takes both.
+    add("SHARE", (isRemote && runHas("visibility") && !isSnapshot)
+      ? '<button type="button" class="action-btn js-authoring make-public-btn" ' +
+        'title="Let anyone read this run and its results on its backend">🔓 Make public</button>' : "",
+      "Let anyone read this run on its backend");
+
     return out;
   }
 
@@ -413,7 +447,7 @@
     // One "⌄ Actions" menu per row: ALL actions — including 📊 Viz (first in VIEW) —
     // live inside it, grouped VIEW / DOWNLOAD / RE-RUN with an inline description each.
     // (No standalone primary button pulled out front — one clean trigger per row.)
-    var GROUPS = [["VIEW", "View"], ["DOWNLOAD", "Download"], ["RERUN", "Re-run"]];
+    var GROUPS = [["VIEW", "View"], ["DOWNLOAD", "Download"], ["RERUN", "Re-run"], ["SHARE", "Share"]];
     var sections = GROUPS.map(function (g) {
       var items = list.filter(function (a) { return a.group === g[0]; });
       if (!items.length) return "";
@@ -613,6 +647,45 @@
     _landVivaRun(tr.getAttribute("data-study") || "", tr.getAttribute("data-remote-sim-id") || "", btn);
   }
   document.addEventListener("click", _onLandVivaClick, true);
+
+  // 🔓 Make public: the run's backend changes who may read it (POST /api/remote-run-visibility). Confirmed first,
+  // since it exposes the run, its files and the other runs of any comparison it is in; the server's error (not
+  // signed in, not the owner, 409 not-offered) is shown as it comes.
+  function _makePublic(simId, btn) {
+    if (simId == null || simId === "") return;
+    if (!window.confirm("Make run " + simId + " public? Anyone will be able to read it and its results, along " +
+                        "with the other runs of any comparison it is in.")) return;
+    var orig = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "… sharing"; }
+    fetch((window.__BASE_PATH__ || "") + "/api/remote-run-visibility", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ simulation_id: String(simId), visibility: "public" }, _rowWhere(btn))),
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; })
+        .catch(function () { return { ok: r.ok, status: r.status, body: {} }; });
+    }).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = orig || "🔓 Make public"; }
+      if (!res.ok) { _toast("Could not make the run public: " + ((res.body || {}).error || res.status)); return; }
+      var changed = (res.body || {}).changed || [];
+      _toast("Run " + simId + " is public" + (changed.length > 1 ? " (with " + (changed.length - 1) +
+             " other run" + (changed.length > 2 ? "s" : "") + " of its comparisons)" : "") + ".");
+      if (typeof window._initSimulations === "function") window._initSimulations(true);
+      if (typeof window._loadStudySims === "function") window._loadStudySims(true);
+    }).catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = orig || "🔓 Make public"; }
+      _toast("Could not make the run public: network error — " + err);
+    });
+  }
+
+  function _onMakePublicClick(e) {
+    var btn = e.target.closest(".make-public-btn");
+    if (!btn) return;
+    e.stopPropagation();
+    var tr = btn.closest("tr[data-remote-sim-id]");
+    if (!tr) return;
+    _makePublic(tr.getAttribute("data-remote-sim-id") || "", btn);
+  }
+  document.addEventListener("click", _onMakePublicClick, true);
 
   function _onLandButtonClick(e) {
     var btn = e.target.closest(".land-remote-btn");
@@ -1116,7 +1189,7 @@
   }
 
   window.SimTable = {
-    esc: esc, statusChip: statusChip, emitterPill: emitterPill, originPill: originPill,
+    esc: esc, statusChip: statusChip, statusMeta: statusMeta, normalizeStatus: normalizeStatus, emitterPill: emitterPill, originPill: originPill,
     originLabel: originLabel, fmtTime: fmtTime, location: location, study: study,
     investigation: investigation, composite: composite, sourceCell: sourceCell, toolsCell: toolsCell,
     renderRow: renderRow, renderTable: renderTable, dropEmptyColumns: dropEmptyColumns,

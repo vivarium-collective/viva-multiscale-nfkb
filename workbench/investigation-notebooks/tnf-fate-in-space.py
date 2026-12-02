@@ -253,3 +253,7 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 # ## Study: `s2-dose`
 #
 # _study.yaml not found — skipped._
+
+# ## Study: `s3-distance`
+#
+# _study.yaml not found — skipped._
