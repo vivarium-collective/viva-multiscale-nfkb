@@ -972,25 +972,12 @@
   window._openCompositeCode = _openCompositeCode;
 
   // --- Run-target badge -----------------------------------------------------
-  // Show whether a composite ▶ Run will execute Local or on the remote (Cloud)
+  // Show whether a composite ▶ Run will execute Local or on the Cloud (GovCloud)
   // deployment. This is resolve_run_target(workspace) — per WORKSPACE, not per card,
   // and NOT the same as the Local/Cloud *scope* selector (which binds the source).
   // That distinction is exactly what confuses: scope can say "remote" while a Run
   // still executes locally. One preflight fetch per composites render fills every
   // card's badge.
-  //
-  // The backend's own words for a Run against the selected build come from the
-  // preflight's optional `tip` (a template: `{build}` → the build id, `{commit}`
-  // → " (<short sha>)" or ""), so the core names no backend (docs/backend-adapters.md
-  // §2.5, step P3 F4b). No `tip` → the neutral core text.
-  function _selectedBuildTip(pf, b) {
-    var commit = b.commit ? ' (' + String(b.commit).slice(0, 7) + ')' : '';
-    if (pf && typeof pf.tip === 'string' && pf.tip) {
-      return pf.tip.split('{build}').join(String(b.simulator_id)).split('{commit}').join(commit);
-    }
-    return '▶ Run dispatches to the remote backend against build #' + b.simulator_id + commit +
-      '. It runs the build’s committed code — local edits not in that build won’t apply.';
-  }
   function _computeRunTarget(pf) {
     // The Environment scope (dynamic run-target) wins when Cloud is active — a Run
     // then dispatches to the selected build. Otherwise the badge reflects the
@@ -1003,7 +990,10 @@
         // Green/cloud styling separates the ready-to-dispatch state from the
         // amber "no build" blocker and the grey Local state.
         if (b) return { label: '▶ Run → ☁ Cloud · build #' + b.simulator_id, bg: '#e7f6ec', fg: '#1a7f4b',
-          tip: _selectedBuildTip(pf, b) };
+          tip: '▶ Run dispatches to the Cloud (GovCloud) against build #' + b.simulator_id +
+               (b.commit ? ' (' + String(b.commit).slice(0, 7) + ')' : '') +
+               '. It runs the build’s committed code — local edits not in that build won’t apply. ' +
+               'The dispatch itself takes ~15-25s (sms-api registers the run over the SSM tunnel); the card tracks it robustly once it lands.' };
         return { label: '☁ Cloud · no build ⚠', bg: '#fdf0e3', fg: '#a15c12',
           tip: 'Cloud is active but no build is selected — a Run is blocked. Pick or build one, or switch to Local.' };
       }
@@ -1011,20 +1001,8 @@
     var known = !!(pf && pf.target);
     var cloud = known && pf.target === 'deployment';
     if (!known) return { label: 'Runs: —', bg: '#eef1f4', fg: '#8a97a4', tip: 'Could not determine where a Run will execute.' };
-    // Non-blocking notes (e.g. a viva-core `id:` environment with uncommitted changes:
-    // the run uses its prebuilt image, so local edits won't apply) — an ⓘ on the
-    // label and the note in the tooltip; the badge keeps its ready (blue) styling.
-    var notes = (pf.warnings && pf.warnings.length) ? pf.warnings : null;
-    // Not ready (`ok: false`, e.g. compose-api lists no such environment, or cannot be
-    // asked): the card would refuse a Run with the same reason, so say so up front in the
-    // amber of the "no build" state. The badge itself blocks nothing. A published bundle
-    // has no preflight (`pf` null), so it never reaches here.
-    if (cloud && pf.ok === false) return { label: 'Runs: Cloud · not ready ⚠', bg: '#fdf0e3', fg: '#a15c12',
-      tip: 'A Cloud Run would be refused: ' +
-        String(pf.message || pf.error || pf.reason || 'the deployment is not ready').replace(/\.?$/, '.') };
-    if (cloud) return { label: 'Runs: Cloud' + (notes ? ' ⓘ' : ''), bg: '#e6f0fb', fg: '#1e5fa4',
-      tip: (pf.message || 'This workspace runs on a remote backend — ▶ Run dispatches remotely.') +
-        (notes ? ' Note (does not block a Run): ' + notes.join('; ') + '.' : '') };
+    if (cloud) return { label: 'Runs: Cloud', bg: '#e6f0fb', fg: '#1e5fa4',
+      tip: pf.message || 'This workspace runs on the Cloud (GovCloud) deployment — ▶ Run dispatches remotely.' };
     return { label: 'Runs: Local', bg: '#eef1f4', fg: '#667085',
       tip: (pf.message || 'This workspace runs locally.') +
         ' Switch the Environment scope to Cloud (with a build selected) to dispatch a Run remotely instead.' };
@@ -1034,15 +1012,6 @@
   // Local↔Cloud in place, so you switch where a Run executes without leaving the
   // card for the Source panel's toggle. Snapshot/static mode (no VivEnv) leaves
   // the badge as a passive label.
-  // A Run would go to compose-api unsigned (compose-api allows anonymous runs, so the badge itself stays "Runs:
-  // Cloud"): offer the person's sign-in right beside the badge, where they look, rather than only on the Source page.
-  // `signed_in` is the preflight's (remote_run_compose.dispatch_preflight); the flow is static/compose-signin.js's, and
-  // it is offered only where that flow says a sign-in here would sign the calls in (ComposeSignin.available()).
-  function _signInOffered(pf) {
-    return !!(pf && pf.target === 'deployment' && pf.signed_in === false &&
-              window.ComposeSignin && typeof window.ComposeSignin.start === 'function' &&
-              window.ComposeSignin.available());
-  }
   function _runTargetClickable() {
     return !!(window.VivEnv && typeof window.VivEnv.setScope === 'function');
   }
@@ -1050,21 +1019,14 @@
     var badges = document.querySelectorAll('.pcard-runtarget[data-role="runtarget"]');
     if (!badges.length) return;
     if (pf !== undefined) window._lastRunTargetPreflight = pf;  // cache for scope-change re-apply
-    var shared = pf !== undefined ? pf : window._lastRunTargetPreflight;
+    var t = _computeRunTarget(pf !== undefined ? pf : window._lastRunTargetPreflight);
     var clickable = _runTargetClickable();
     badges.forEach(function (b) {
-      // A card's own answer (compose-api would refuse a class this composite names) replaces the workspace's.
-      var own = (window._compositePreflight || {})[b.getAttribute('data-composite')];
-      var t = _computeRunTarget(own || shared);
       b.textContent = t.label;
       b.title = t.tip + (clickable ? ' — click to switch Local ⇄ Cloud.' : '');
       b.style.background = t.bg; b.style.color = t.fg;
       b.style.cursor = clickable ? 'pointer' : '';
       b.setAttribute('data-clickable', clickable ? '1' : '0');
-    });
-    var offer = _signInOffered(pf !== undefined ? pf : window._lastRunTargetPreflight);
-    document.querySelectorAll('.pcard-signin[data-role="signin"]').forEach(function (a) {
-      a.style.display = offer ? 'inline-block' : 'none';
     });
   }
   window._applyRunTargetBadges = _applyRunTargetBadges;
@@ -1074,47 +1036,16 @@
   // One delegated handler for the clickable chip: flip scope to the OTHER target.
   // Registered once; badges are re-created per render, so delegation (not per-badge
   // listeners) avoids duplicates/leaks. viv:envchange then re-applies every badge.
-  function _onRunTargetClick(ev) {
-    var signIn = ev.target && ev.target.closest && ev.target.closest('.pcard-signin[data-role="signin"]');
-    if (signIn) {
-      ev.preventDefault(); ev.stopPropagation();
-      if (window.ComposeSignin) window.ComposeSignin.start('auto');
-      return;
-    }
+  document.addEventListener('click', function (ev) {
     var chip = ev.target && ev.target.closest && ev.target.closest('.pcard-runtarget[data-role="runtarget"]');
     if (!chip || chip.getAttribute('data-clickable') !== '1') return;
     if (!_runTargetClickable()) return;
     ev.preventDefault(); ev.stopPropagation();
     try { window.VivEnv.setScope(window.VivEnv.isCloud() ? 'local' : 'remote'); }
     catch (e) { /* VivEnv gone → no-op */ }
-  }
-  document.addEventListener('click', _onRunTargetClick);
+  });
 
-  // Where a Run goes is per workspace, but whether compose-api will take THIS composite's classes is per composite:
-  // for an inferred environment and a signed-in caller, ask once per composite and let the card say it up front.
-  window._compositePreflight = window._compositePreflight || {};
-  function _checkCompositeRunTargets(pf, BP) {
-    if (!pf || pf.ok !== true || pf.reason !== 'inferred' || pf.signed_in !== true) return;
-    document.querySelectorAll('.pcard-runtarget[data-role="runtarget"][data-composite]').forEach(function (b) {
-      var id = b.getAttribute('data-composite');
-      var asked = window._compositePreflightAsked || (window._compositePreflightAsked = {});
-      if (!id || (asked[id] && Date.now() - asked[id] < 60000)) return;   // the server keeps its answer as long
-      asked[id] = Date.now();
-      fetch(BP + '/api/remote-dispatch-preflight?composite=' + encodeURIComponent(id))
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; })
-        .then(function (own) {
-          // Only this composite's refusal replaces the workspace answer: any other ok:false body (compose-api briefly
-          // unreachable) is the workspace's, already on the badge, and must not stick to the card.
-          var refused = !!(own && own.ok === false && own.reason === 'not-in-environment' && own.composite === id);
-          if (refused) window._compositePreflight[id] = own; else delete window._compositePreflight[id];
-          _applyRunTargetBadges();
-        });
-    });
-  }
   var _runTargetScheduled = false;
-  // Re-fetch the preflight and re-apply every badge (compose-signin.js calls it once a sign-in finishes).
-  window._refreshRunTargetBadges = function () { window._compositePreflight = {}; window._compositePreflightAsked = {}; _scheduleRunTargetBadges(); };
   function _scheduleRunTargetBadges() {
     if (_runTargetScheduled) return;   // debounce: one fetch per render batch, not per card
     _runTargetScheduled = true;
@@ -1124,7 +1055,7 @@
       fetch(BP + '/api/remote-dispatch-preflight')
         .then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; })
-        .then(function (pf) { _applyRunTargetBadges(pf); _checkCompositeRunTargets(pf, BP); });
+        .then(_applyRunTargetBadges);
     }, 0);
   }
 
@@ -1184,12 +1115,9 @@
             // "workspace" tag were removed as redundant/obvious here; the process count
             // now sits next to the param count in the meta line below.
             '<span class="loom-name">' + _esc(c.name) + '</span>' + roPill +
-            '<span class="pcard-runtarget" data-role="runtarget" data-composite="' + _esc(c.id) + '" title="checking where a Run will execute…" ' +
+            '<span class="pcard-runtarget" data-role="runtarget" title="checking where a Run will execute…" ' +
               'style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;' +
               'background:#eef1f4;color:#8a97a4;vertical-align:middle">Runs: …</span>' +
-            '<a href="#" class="pcard-signin" data-role="signin" style="display:none;margin-left:6px;font-size:11px;' +
-              'font-weight:600;vertical-align:middle" title="Sign in to compose-api: your runs then go there as you">' +
-              'Sign in</a>' +
             '<code class="loom-addr">' + _esc(addr) + '</code>' +
             // Build-error warning chip (PR #1111 degrade). Hidden until a
             // composite-state fetch reports the shown wiring is stale/degraded

@@ -16,28 +16,19 @@
 </head>
 <body>
 <main class="study-page">
-
-
-<div class="study-sticky-head" id="study-head">
 <header class="study-header">
-  
-  <div class="study-head-bar">
-    <span id="study-axis-markers" data-slug="s3-distance" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
+  <div style="display:flex; align-items:center; gap:14px; justify-content:space-between;">
+  <div style="display:flex; align-items:center; gap:12px; min-width:0; flex-wrap:wrap">
+  <h1 class="study-title" style="margin:0">
+    <span class="study-name" id="study-name" data-slug="s3-distance" data-study-kind="computational" title="s3-distance" data-edit-kind="study" data-edit-field="title" data-edit-value="Fate vs distance from a TNF bolus (the distance study)" data-edit-label="Title">Fate vs distance from a TNF bolus (the distance study)</span>
     
-    <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
-      <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
-      <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
-        <div class="study-export-sec">Report</div>
-        <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 's3-distance')">Open in browser</button>
-        <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 's3-distance')">Download HTML</button>
-        <div class="study-export-sec">Notebook</div>
-        <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 's3-distance')">Open in browser</button>
-        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 's3-distance', 'tnf-fate-in-space')">Download .ipynb</button>
-        <div class="study-export-sec">Figures</div>
-        <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 's3-distance')">Open in browser</button>
-        <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 's3-distance')">Download (zip)</button>
-      </div>
-    </span>
+  </h1>
+    
+    <span id="study-axis-markers" data-slug="s3-distance" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
+  </div>
+  <span class="study-header-actions" style="display:inline-flex; gap:6px; flex-shrink:0; align-items:center;">
+    
+    
     
     <span id="study-nav" class="study-nav" data-investigation="tnf-fate-in-space" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
@@ -47,27 +38,9 @@
       </span>
       <button type="button" id="study-next" class="btn-mini study-nav-btn" title="Next study" aria-label="Next study">→</button>
     </span>
+  </span>
   </div>
-  <h1 class="study-title" style="margin:0">
-    <span class="study-name" id="study-name" data-slug="s3-distance" data-study-kind="computational" title="s3-distance" data-edit-kind="study" data-edit-field="title" data-edit-value="Fate vs distance from a TNF bolus (the distance study)" data-edit-label="Title">Fate vs distance from a TNF bolus (the distance study)</span>
-  </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Does a cell 100, 300 or 1000 um from a TNF bolus in an open medium fare as in a uniform bath that fades exponentially and gives it the same peak TNF and the same sensed dose, at death clocks of 30, 60 and 120 min per unit, with NF-kB intact and knocked out?
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Does a cell 100, 300 or 1000 um from a TNF bolus in an open medium fare as in a uniform bath that fades exponentially and gives it the same peak TNF and the same sensed dose, at death clocks of 30, 60 and 120 min per unit, with NF-kB intact and knocked out?
-" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Does a cell 100, 300 or 1000 um from a TNF bolus in an open medium fare as in a uniform bath that fades exponentially and gives it the same peak TNF and the same sensed dose, at death clocks of 30, 60 and 120 min per unit, with NF-kB intact and knocked out?
-</span></p>
 </header>
-<script>
-// Collapsible research question: toggle the one-line clamp on the Q headline.
-// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
-window._toggleStudyQuestion = function (ev) {
-  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-  var p = document.getElementById('study-question-headline');
-  if (!p) return;
-  var collapsed = p.classList.toggle('q-collapsed');
-  var btn = p.querySelector('.q-toggle');
-  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
-};
-</script>
 
 
 
@@ -76,6 +49,10 @@ window._toggleStudyQuestion = function (ev) {
 
 
 
+
+<p id="study-question-headline" class="study-question-headline"><span class="q-glyph">Q</span> <span class="study-question-headline-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Does a cell 100, 300 or 1000 um from a TNF bolus in an open medium fare as in a uniform bath that fades exponentially and gives it the same peak TNF and the same sensed dose, at death clocks of 30, 60 and 120 min per unit, with NF-kB intact and knocked out?
+" data-edit-multiline data-edit-label="Question">Does a cell 100, 300 or 1000 um from a TNF bolus in an open medium fare as in a uniform bath that fades exponentially and gives it the same peak TNF and the same sensed dose, at death clocks of 30, 60 and 120 min per unit, with NF-kB intact and knocked out?
+</span></p>
 
 <nav class="study-tabs" aria-label="Study sections">
   
@@ -103,22 +80,15 @@ window._toggleStudyQuestion = function (ev) {
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
+  
+  <span class="study-dl study-export-wrap" style="margin-left:auto; align-self:center; position:relative; display:inline-flex">
+    <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Download this study's figures or a runnable notebook">↓ Export ▾</button>
+    <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:200px;padding:4px">
+      <button type="button" id="study-dl-figures" role="menuitem" class="study-jump-item" onclick="window._vivStudyFiguresFromCard(event, 's3-distance')">Download figures</button>
+      <button type="button" id="study-dl-notebook" role="menuitem" class="study-jump-item" onclick="window._vivStudyNotebookFromCard(event, 's3-distance', 'tnf-fate-in-space')">Download notebook</button>
+    </div>
+  </span>
 </nav>
-</div>
-<script>
-// Collapse the sticky header to a single-line (cut-off) title when scrolled — the
-// badges + question hide and the tabs stay pinned at top. Classic position:sticky
-// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
-// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
-// regardless of which ancestor is the scroll container.
-(function () {
-  var head = document.getElementById('study-head');
-  if (!head || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) {
-    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
-  }, { threshold: [1] }).observe(head);
-})();
-</script>
 <style>
 /* Task 4: header restructure — kind tag, promoted question, tightened status row.
    The 6-axis stepper + gate-status colors below are carried over verbatim from
@@ -128,43 +98,8 @@ window._toggleStudyQuestion = function (ev) {
 .study-kind-tag.study-kind-biological{background:#ecfdf5;color:#065f46}
 .study-kind-tag.study-kind-computational{background:#eff6ff;color:#1e40af}
 .study-kind-tag.study-kind-theoretical{background:#faf5ff;color:#6b21a8}
-.study-question-headline{margin:2px 0 0 0;font-size:0.85em;line-height:1.35;color:#475569;font-family:Georgia,"Times New Roman",serif;padding-right:40px}
-/* Park the inline-edit ✎ in a reserved right gutter so it never lands over the
-   question text (the pencil is an absolutely-positioned child of the editable). */
-.study-question-headline>.ie-pencil{right:6px;top:1px}
-h1.study-title .study-name.ie-editable{padding-right:36px}
-h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
-.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:0;vertical-align:middle}
-/* Collapsible research question. Default collapsed (one clamped line) keeps the
-   header compact; the Q button / caret expands it. */
-.q-toggle{border:none;background:transparent;padding:0;margin-right:7px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
-.q-toggle:hover .q-glyph{background:#e2e8f0;color:#334155}
-.q-caret{font-size:0.6em;color:#94a3b8;transition:transform .15s ease}
-.study-question-headline:not(.q-collapsed) .q-caret{transform:rotate(90deg)}
-.study-question-headline.q-collapsed .study-question-headline-text{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;opacity:.72}
-/* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
-.study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
-.study-header{padding-bottom:2px}
-/* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
-h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
-.study-question-headline{margin:3px 0 0 0;padding-right:40px}
-/* One sticky header+tabs unit that pins to the top of the scroll area. The generic
-   `header{position:sticky}` rule is neutralised on the inner header so ONLY this
-   wrapper pins; top:-1px feeds the "stuck" detector in the script above. */
-.study-sticky-head{position:sticky;top:-1px;z-index:50;background:#fff;box-shadow:0 1px 0 #e2e8f0}
-.study-sticky-head > header.study-header{position:static;z-index:auto;box-shadow:none}
-.study-tabs{background:transparent}
-/* Collapsed (scrolled) state: hide the action bar + question and shrink the title
-   to one cut-off line — the section tabs stay pinned at the top. */
-#study-head.scrolled .study-head-bar,
-#study-head.scrolled #study-question-headline{display:none}
-#study-head.scrolled > header.study-header{padding-top:8px;padding-bottom:2px}
-#study-head.scrolled h1.study-title{font-size:1.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-/* Study Export menu — styled to match the investigation-level ↓ Export menu
-   exactly: grey uppercase section labels + full-width, left-aligned, stacked
-   text-link items (not inline pills). Mirrors walkthrough.js `_sec` + `_mi`. */
-.study-export-sec{padding:6px 8px 2px;font-size:0.72em;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8}
-.study-export-item{display:block;width:100%;text-align:left;border:none;background:transparent}
+.study-question-headline{margin:6px 0 0 0;font-size:1.05em;line-height:1.5;color:#1e293b;font-family:Georgia,"Times New Roman",serif}
+.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .status-detail-panel{margin:0;padding:2px 0;background:transparent;border:none;border-radius:0;font-size:0.92em}
 .status-detail-row{display:flex;align-items:center;gap:8px;padding:3px 0}
 .status-detail-axis{min-width:140px;color:#475569;font-size:0.9em}
@@ -701,8 +636,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
             
             
             
-            
-            
           </div>
         </details>
       </div>
@@ -739,8 +672,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
               
               
             </div>
-            
-            
             
             
             
@@ -795,8 +726,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
             
             
             
-            
-            
           </div>
         </details>
       </div>
@@ -833,8 +762,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
               
               
             </div>
-            
-            
             
             
             
@@ -900,23 +827,12 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
 
 <section class="study-tab-panel" data-kind="compose" id="panel-compose" hidden>
-  
-  <div class="model-subtabs" role="tablist" aria-label="Model sections">
-    <button type="button" class="model-subtab active" data-modelsub="composition" role="tab" aria-selected="true" onclick="_setModelSubtab('composition')">Composition</button>
-    <button type="button" class="model-subtab" data-modelsub="loom" role="tab" aria-selected="false" onclick="_setModelSubtab('loom')">Loom</button>
-    <button type="button" class="model-subtab" data-modelsub="variants" role="tab" aria-selected="false" onclick="_setModelSubtab('variants')">Variants <span class="model-subtab-count">4</span></button>
-    <button type="button" class="model-subtab" data-modelsub="interventions" role="tab" aria-selected="false" onclick="_setModelSubtab('interventions')">Interventions</button>
-    <button type="button" class="model-subtab" data-modelsub="readouts" role="tab" aria-selected="false" onclick="_setModelSubtab('readouts')">Readouts</button>
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+    <h2 class="overview-label" style="margin:0">Model composition</h2>
+    
+    <button type="button" class="btn-mini" onclick="window._vivStudyNotebookFromCard(event, 's3-distance', 'tnf-fate-in-space')" title="Download a runnable Jupyter notebook for THIS study — its composite + editable parameters + figures">↓ notebook</button>
   </div>
 
-  
-  <div class="model-subpanel" data-modelsubpanel="loom" hidden>
-    <div id="model-loom-mount" class="model-loom-mount">
-      <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading the interactive model diagram…</span></div>
-    </div>
-  </div>
-
-  <div class="model-subpanel active" data-modelsubpanel="composition">
   
   
   <div id="model-composite-cards" class="model-composite-cards" data-study="s3-distance"
@@ -1005,10 +921,85 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
   
   
-  
   <div class="overview-section" id="conditions-section">
-    <h3>Model settings <span class="muted" style="font-size:0.85em;font-weight:normal">— values this study still needs set</span></h3>
-    <p class="muted" style="font-size:0.88em">Model settings that still need a human-set value. Variants (how the study perturbs the baseline) and interventions live in their own tabs.</p>
+    <h3>Conditions <span class="muted" style="font-size:0.85em;font-weight:normal">— what we set up to test it</span></h3>
+    <p class="muted" style="font-size:0.88em">The experimental knobs: how variants perturb the baseline, and which model settings still need a human-set value.</p>
+
+    
+    <div class="cond-block">
+      <div class="cond-block-title">Variants <span class="muted" style="font-weight:normal;font-size:0.85em">(4)</span></div>
+      <table class="cond-table">
+        <thead><tr><th>Variant</th><th>Composite / base</th><th>Parameter overrides</th><th>Notes</th></tr></thead>
+        <tbody>
+          
+          
+          
+          
+          <tr data-model-composite="" data-model-overrides='{}'>
+            <td><code>rings</code></td>
+            <td>
+              <em class="muted">(inherits baseline)</em>
+            </td>
+            <td>
+              
+                <em class="muted">(no overrides)</em>
+              
+            </td>
+            <td>Cells at 100, 300 and 1000 um from the bolus (decision 39). In the 24 h field TNF peaks at the first 30 s sample (no later), 4 min and 41.5 min after release (analysis/exposure-design/ring_exposure.json, peak_time_s).</td>
+          </tr>
+          
+          
+          
+          
+          <tr data-model-composite="" data-model-overrides='{}'>
+            <td><code>bolus-sizes</code></td>
+            <td>
+              <em class="muted">(inherits baseline)</em>
+            </td>
+            <td>
+              
+                <em class="muted">(no overrides)</em>
+              
+            </td>
+            <td>1, 10 and 100 uM um^2 (decision 51): peak occupancy 0.006 to 0.98 across the rings.</td>
+          </tr>
+          
+          
+          
+          
+          <tr data-model-composite="" data-model-overrides='{}'>
+            <td><code>nfkb-knockout</code></td>
+            <td>
+              <em class="muted">(inherits baseline)</em>
+            </td>
+            <td>
+              
+                <em class="muted">(no overrides)</em>
+              
+            </td>
+            <td>kappa = 0: the fate network&#39;s NF-kB node never switches on (decision 52).</td>
+          </tr>
+          
+          
+          
+          
+          <tr data-model-composite="" data-model-overrides='{}'>
+            <td><code>death-clocks</code></td>
+            <td>
+              <em class="muted">(inherits baseline)</em>
+            </td>
+            <td>
+              
+                <em class="muted">(no overrides)</em>
+              
+            </td>
+            <td>30, 60 and 120 min per Calzone unit (decision 38).</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
 
     
     <div class="cond-block">
@@ -1068,147 +1059,109 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   
   
-  </div>
 
   
-  <div class="model-subpanel" data-modelsubpanel="variants" hidden>
   <div class="overview-section" id="study-variants-section">
-    <p class="msub-intro">A <strong>variant</strong> is a copy of a baseline model with a few parameters changed, run and compared against the baseline. Everything else stays fixed.</p>
+    <h3>Variants <span class="muted" style="font-size:0.85em;font-weight:normal">— perturbations of the baseline to compare</span></h3>
     
-    <div class="var-list">
-      
-      <div class="var-card">
-        <div class="var-card-main">
-          <div class="var-card-head">
-            <code class="var-name">rings</code>
-            <span class="var-base">based on <code>s3-distance</code></span>
-          </div>
-          
-          <div class="var-overrides">
-            <span class="var-nochange">no overrides — identical to the baseline</span>
-          </div>
-        </div>
-        <div class="var-card-actions">
-          <button type="button" class="action-btn study-variant-run" data-variant="rings" title="Run this variant">▶ Run</button>
-          <button type="button" class="icon-btn study-variant-del" data-variant="rings" title="Delete variant" aria-label="Delete variant rings">✕</button>
-        </div>
-      </div>
-      
-      <div class="var-card">
-        <div class="var-card-main">
-          <div class="var-card-head">
-            <code class="var-name">bolus-sizes</code>
-            <span class="var-base">based on <code>s3-distance</code></span>
-          </div>
-          
-          <div class="var-overrides">
-            <span class="var-nochange">no overrides — identical to the baseline</span>
-          </div>
-        </div>
-        <div class="var-card-actions">
-          <button type="button" class="action-btn study-variant-run" data-variant="bolus-sizes" title="Run this variant">▶ Run</button>
-          <button type="button" class="icon-btn study-variant-del" data-variant="bolus-sizes" title="Delete variant" aria-label="Delete variant bolus-sizes">✕</button>
-        </div>
-      </div>
-      
-      <div class="var-card">
-        <div class="var-card-main">
-          <div class="var-card-head">
-            <code class="var-name">nfkb-knockout</code>
-            <span class="var-base">based on <code>s3-distance</code></span>
-          </div>
-          
-          <div class="var-overrides">
-            <span class="var-nochange">no overrides — identical to the baseline</span>
-          </div>
-        </div>
-        <div class="var-card-actions">
-          <button type="button" class="action-btn study-variant-run" data-variant="nfkb-knockout" title="Run this variant">▶ Run</button>
-          <button type="button" class="icon-btn study-variant-del" data-variant="nfkb-knockout" title="Delete variant" aria-label="Delete variant nfkb-knockout">✕</button>
-        </div>
-      </div>
-      
-      <div class="var-card">
-        <div class="var-card-main">
-          <div class="var-card-head">
-            <code class="var-name">death-clocks</code>
-            <span class="var-base">based on <code>s3-distance</code></span>
-          </div>
-          
-          <div class="var-overrides">
-            <span class="var-nochange">no overrides — identical to the baseline</span>
-          </div>
-        </div>
-        <div class="var-card-actions">
-          <button type="button" class="action-btn study-variant-run" data-variant="death-clocks" title="Run this variant">▶ Run</button>
-          <button type="button" class="icon-btn study-variant-del" data-variant="death-clocks" title="Delete variant" aria-label="Delete variant death-clocks">✕</button>
-        </div>
-      </div>
-      
-    </div>
+    <table class="cond-table" style="margin-bottom:10px">
+      <thead><tr><th>Variant</th><th>Base</th><th>Parameter overrides</th><th></th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><code>rings</code></td>
+          <td><code>s3-distance</code></td>
+          <td>
+            
+            <em class="muted">(none)</em>
+          </td>
+          <td style="white-space:nowrap">
+            <button type="button" class="action-btn study-variant-run" data-variant="rings" style="font-size:0.78em" title="Run this variant">▶ Run</button>
+            <button type="button" class="action-btn study-variant-del" data-variant="rings" style="font-size:0.78em" title="Delete variant">✕</button>
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>bolus-sizes</code></td>
+          <td><code>s3-distance</code></td>
+          <td>
+            
+            <em class="muted">(none)</em>
+          </td>
+          <td style="white-space:nowrap">
+            <button type="button" class="action-btn study-variant-run" data-variant="bolus-sizes" style="font-size:0.78em" title="Run this variant">▶ Run</button>
+            <button type="button" class="action-btn study-variant-del" data-variant="bolus-sizes" style="font-size:0.78em" title="Delete variant">✕</button>
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>nfkb-knockout</code></td>
+          <td><code>s3-distance</code></td>
+          <td>
+            
+            <em class="muted">(none)</em>
+          </td>
+          <td style="white-space:nowrap">
+            <button type="button" class="action-btn study-variant-run" data-variant="nfkb-knockout" style="font-size:0.78em" title="Run this variant">▶ Run</button>
+            <button type="button" class="action-btn study-variant-del" data-variant="nfkb-knockout" style="font-size:0.78em" title="Delete variant">✕</button>
+          </td>
+        </tr>
+        
+        <tr>
+          <td><code>death-clocks</code></td>
+          <td><code>s3-distance</code></td>
+          <td>
+            
+            <em class="muted">(none)</em>
+          </td>
+          <td style="white-space:nowrap">
+            <button type="button" class="action-btn study-variant-run" data-variant="death-clocks" style="font-size:0.78em" title="Run this variant">▶ Run</button>
+            <button type="button" class="action-btn study-variant-del" data-variant="death-clocks" style="font-size:0.78em" title="Delete variant">✕</button>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
     
     
-    <form class="study-variant-add-form msub-addcard" onsubmit="return _submitStudyVariantAdd(this)">
-      <div class="msub-addcard-title">Add a variant</div>
-      <div class="msub-field-grid">
-        <label class="msub-field">
-          <span class="msub-lbl">Name</span>
-          <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="hi-dnaa" class="msub-input mono">
-          <span class="msub-hint">letters, numbers, - and _</span>
-        </label>
-        <label class="msub-field">
-          <span class="msub-lbl">Based on</span>
-          <select name="base_composite" class="msub-input">
-            <option value="s3-distance">s3-distance</option>
-          </select>
-          <span class="msub-hint">the baseline this variant perturbs</span>
-        </label>
-        <label class="msub-field msub-field-wide">
-          <span class="msub-lbl">Parameter overrides</span>
-          <input name="overrides" placeholder='{"k_synth": 2.0}' class="msub-input mono">
-          <span class="msub-hint">JSON object of parameter → value; leave blank for none</span>
-        </label>
-      </div>
-      <div class="msub-addcard-foot">
-        <button type="submit" class="action-btn primary">+ Add variant</button>
-        <span class="study-variant-add-status msub-status"></span>
-      </div>
+    <form class="study-variant-add-form" onsubmit="return _submitStudyVariantAdd(this)" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+      <label style="font-size:0.78em;color:#475569">Name<br>
+        <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="hi-dnaa"
+               style="font-family:monospace;font-size:0.82em;padding:3px 6px;min-width:130px"></label>
+      <label style="font-size:0.78em;color:#475569">Base<br>
+        <select name="base_composite" style="font-size:0.82em;padding:3px 6px">
+          <option value="s3-distance">s3-distance</option>
+        </select></label>
+      <label style="font-size:0.78em;color:#475569">Parameter overrides (JSON)<br>
+        <input name="overrides" placeholder='{"k_synth": 2.0}'
+               style="font-family:monospace;font-size:0.82em;padding:3px 6px;min-width:180px"></label>
+      <button type="submit" class="action-btn" style="font-size:0.82em">+ Add variant</button>
     </form>
+    <div class="study-variant-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
     
-  </div>
   </div>
 
   
-  <div class="model-subpanel" data-modelsubpanel="interventions" hidden>
   <div class="overview-section" id="study-interventions-section">
-    <p class="msub-intro">An <strong>intervention</strong> is a named, described perturbation applied in this study (e.g. a knockout) — the conceptual change you are testing, documented alongside the model.</p>
+    <h3>Interventions <span class="muted" style="font-size:0.85em;font-weight:normal">— named perturbations applied in this study</span></h3>
     
-    <div class="msub-empty">No interventions yet. Add one below.</div>
+    <p class="muted" style="font-size:0.88em;margin:0 0 10px">No interventions yet.</p>
     
-    <form class="study-intervention-add-form msub-addcard" onsubmit="return _submitStudyInterventionAdd(this)">
-      <div class="msub-addcard-title">Add an intervention</div>
-      <div class="msub-field-grid">
-        <label class="msub-field">
-          <span class="msub-lbl">Name</span>
-          <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="knockout-dnaA" class="msub-input mono">
-          <span class="msub-hint">letters, numbers, - and _</span>
-        </label>
-        <label class="msub-field msub-field-wide">
-          <span class="msub-lbl">Description</span>
-          <input name="description" placeholder="what the intervention does" class="msub-input">
-          <span class="msub-hint">a short, human-readable summary</span>
-        </label>
-      </div>
-      <div class="msub-addcard-foot">
-        <button type="submit" class="action-btn primary">+ Add intervention</button>
-        <span class="study-intervention-add-status msub-status"></span>
-      </div>
+    <form class="study-intervention-add-form" onsubmit="return _submitStudyInterventionAdd(this)" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+      <label style="font-size:0.78em;color:#475569">Name<br>
+        <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="knockout-dnaA"
+               style="font-family:monospace;font-size:0.82em;padding:3px 6px;min-width:140px"></label>
+      <label style="font-size:0.78em;color:#475569;flex:1;min-width:200px">Description<br>
+        <input name="description" placeholder="what the intervention does"
+               style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+      <button type="submit" class="action-btn" style="font-size:0.82em">+ Add intervention</button>
     </form>
-  </div>
+    <div class="study-intervention-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
   </div>
 
+
+
   
-  <div class="model-subpanel" data-modelsubpanel="readouts" hidden>
   <div class="overview-section" id="model-readouts-section">
     <h3>Readouts</h3>
 
@@ -1226,7 +1179,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     </div>
 
     
-  </div>
   </div>
   </div>
 
@@ -1248,6 +1200,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
   <button type="button" id="study-reproduce" class="btn-mini" title="Replay this study's most recent run's RECORDED manifest verbatim (POST /api/study-reproduce) — ignores any study.yaml edits made since">↻ Reproduce</button>
   
+  <button type="button" id="study-run-composite" class="btn-mini" title="Dispatch a specific process-bigraph composite_id to the remote compute backend (pbg-native multi_node/mbp, or the Nextflow campaign path) — advanced, independent of this study's own pinned baseline">⚙ Dispatch composite</button>
 </div>
 
 <div class="overview-section" id="simulations-section">
@@ -1320,9 +1273,6 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 <section class="study-tab-panel" data-kind="audit" id="panel-audit" hidden>
 
   
-  <div id="audit-status-strip" data-slug="s3-distance" style="margin:0 0 16px 0"></div>
-
-  
   <div id="audit-readiness" data-slug="s3-distance" style="margin:0 0 18px 0">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading readiness…</span></div>
   </div>
@@ -1352,7 +1302,11 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     <div class="tests-header">
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <button id="run-tests-btn" class="btn-primary">Run tests</button>
-        <div class="tests-summary muted" id="tests-summary">Not run yet</div>
+        <div class="tests-summary muted" id="tests-summary">— no test results yet —</div>
+      </div>
+      <div class="tests-config" style="margin-top: 6px;">
+        <span class="badge">auto_discover: <code id="tests-auto-discover">true</code></span>
+        <span class="badge">data_source: <code id="tests-data-source">latest_run</code></span>
       </div>
     </div>
 
@@ -1666,9 +1620,8 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multiscale-nfkb", basePath: "/viva-multiscale-nfkb/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multiscale-nfkb/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-multiscale-nfkb", "repo_url": "https://github.com/vivarium-collective/viva-multiscale-nfkb", "commit": "6f1acc0c976bb73462fecbf62110842d7e2c8cf4", "commit_url": "https://github.com/vivarium-collective/viva-multiscale-nfkb/commit/6f1acc0c976bb73462fecbf62110842d7e2c8cf4", "branch": "main", "lockfile": "uv.lock@7f4237af70e6", "generated_at": "2026-12-02 04:26 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-multiscale-nfkb", basePath: "/viva-multiscale-nfkb/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-multiscale-nfkb/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-multiscale-nfkb", "repo_url": "https://github.com/vivarium-collective/viva-multiscale-nfkb", "commit": "376920914f8acd46e86cb1681cd12f1a92cfd0a1", "commit_url": "https://github.com/vivarium-collective/viva-multiscale-nfkb/commit/376920914f8acd46e86cb1681cd12f1a92cfd0a1", "branch": "main", "lockfile": "uv.lock@687b444dbbe5", "generated_at": "2026-12-09 16:31 UTC"} };</script>
 <script src="/viva-multiscale-nfkb/workbench/assets/data-source.js"></script>
-<script src="/viva-multiscale-nfkb/workbench/assets/backend-features.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/toast.js"></script>
 <script>
 window._studyName = "s3-distance";
@@ -1800,11 +1753,6 @@ window._seedFollowupProposal = _seedFollowupProposal;
 <script src="/viva-multiscale-nfkb/workbench/assets/checklist-select.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/progress-track.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/comparison-view.js"></script>
-<!-- The backend launch plugin's script (remote-pinned dispatch + the
-     "Dispatch composite" panel), quarantined out of study-detail.js. Loaded
-     BEFORE it: study-detail.js calls window.SmsLaunch.mount() while it loads,
-     and runs local-only when the file is absent. -->
-<script src="/viva-multiscale-nfkb/workbench/assets/sms-launch.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/study-detail.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/study-feedback.js"></script>
 <script src="/viva-multiscale-nfkb/workbench/assets/inline-edit.js"></script>
@@ -1817,7 +1765,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
 </script>
 <script>
 (function () {
-  // Task 8: the Configure & Run mount and the remote-run panel
+  // Task 8: the Configure & Run mount and the remote-run (smsvpctest) panel
   // were both removed from the Simulate tab — launching now lives entirely
   // in the header buttons (Reproduce / Run current spec). This block used
   // to also mount ConfigureRun into the (now-deleted) mount div and, in an
