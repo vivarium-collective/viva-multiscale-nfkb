@@ -1,6 +1,5 @@
 {
   "mode": "snapshot",
-  "smsApiBase": "",
   "repo": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
   "commit": "597b45d5b76ecdd98af7ee5424c00ed087946d3b",
   "generated_from_ref": "main"
