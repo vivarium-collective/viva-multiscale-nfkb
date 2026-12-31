@@ -76,7 +76,8 @@ test, and, where one is recorded, a mutated copy proven to fail. See {doc}`../ve
 ### 5. Run as compose-api runs it
 
 The checks run through compose-api's own runner and scorer, in an environment pinned to compose-api's registry:
-every simulator package is at the commit the registry pins (0.7.91). An environment the service has already built
+every simulator package is at the commit the registry pins (0.7.143), and libRoadRunner, NumPy, SciPy, SymPy and cMaBoSS are at the
+versions `mash-bb433b1002@4` installs ({doc}`decisions`, 63). An environment the service has already built
 keeps its packages until an administrator makes its next version, so the MVP's mash-up kept viva-maboss 0.1.1 until its version 2 (2026-11-19)
 ({doc}`roadmap`, phase 6). So a document that passes here runs on
 the service without a new registry entry, as a mash-up compose-api infers from the document's processes (viva-maboss,

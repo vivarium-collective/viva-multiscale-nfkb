@@ -76,7 +76,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 30
-  expected: 0.009328149007582501
+  expected: 0.009328149088328602
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -132,7 +132,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 45
-  expected: 0.009328149007582501
+  expected: 0.009328149088328602
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -188,7 +188,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 60
-  expected: 0.02261755011898977
+  expected: 0.022617550279574634
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -244,7 +244,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 75
-  expected: 0.02261755011898977
+  expected: 0.022617550279574634
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -300,7 +300,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 90
-  expected: 0.053969589227423426
+  expected: 0.053969589615730874
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -356,7 +356,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 105
-  expected: 0.053969589227423426
+  expected: 0.053969589615730874
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -412,7 +412,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 120
-  expected: 0.10068295643373706
+  expected: 0.10068295699323573
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -468,7 +468,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 135
-  expected: 0.10068295643373706
+  expected: 0.10068295699323573
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -524,7 +524,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 150
-  expected: 0.15551594483874098
+  expected: 0.1555159454720757
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -580,7 +580,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 165
-  expected: 0.15551594483874098
+  expected: 0.1555159454720757
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -636,7 +636,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 180
-  expected: 0.21223589142198837
+  expected: 0.21223589206123133
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -692,7 +692,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 195
-  expected: 0.21223589142198837
+  expected: 0.21223589206123133
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -748,7 +748,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 210
-  expected: 0.26746204192830525
+  expected: 0.2674620425421042
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -804,7 +804,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 225
-  expected: 0.26746204192830525
+  expected: 0.2674620425421042
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -860,7 +860,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 240
-  expected: 0.31975683215323614
+  expected: 0.3197568327302526
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -916,7 +916,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 255
-  expected: 0.31975683215323614
+  expected: 0.3197568327302526
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -972,7 +972,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 270
-  expected: 0.3686474343449898
+  expected: 0.36864743488271434
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1028,7 +1028,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 285
-  expected: 0.3686474343449898
+  expected: 0.36864743488271434
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1084,7 +1084,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 300
-  expected: 0.41411056682389863
+  expected: 0.4141105673233791
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1140,7 +1140,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 315
-  expected: 0.41411056682389863
+  expected: 0.4141105673233791
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1196,7 +1196,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 330
-  expected: 0.4563032029624583
+  expected: 0.4563032034259107
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1210,14 +1210,14 @@ expect:
   emitter: emitter
   field: node_probabilities.TNFR
   row: 330
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 330
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1252,7 +1252,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 345
-  expected: 0.4563032029624583
+  expected: 0.4563032034259107
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1266,14 +1266,14 @@ expect:
   emitter: emitter
   field: node_probabilities.TNFR
   row: 345
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 345
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1308,28 +1308,28 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 360
-  expected: 0.49543408783327453
+  expected: 0.4954340882631436
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 360
-  expected: 0.9900000000000001
+  expected: 0.9900000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 360
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 360
-  expected: 0.9600000000000001
+  expected: 0.9600000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1364,28 +1364,28 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 375
-  expected: 0.49543408783327453
+  expected: 0.4954340882631436
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 375
-  expected: 0.9900000000000001
+  expected: 0.9900000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 375
-  expected: 1.0
+  expected: 1.0000000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 375
-  expected: 0.9600000000000001
+  expected: 0.9600000000000002
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1420,7 +1420,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 390
-  expected: 0.5317155126344594
+  expected: 0.5317155130331215
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1441,7 +1441,7 @@ expect:
   emitter: emitter
   field: node_probabilities.IKK
   row: 390
-  expected: 0.8026108009083552
+  expected: 0.8026108009050348
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1476,7 +1476,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 405
-  expected: 0.5317155126344594
+  expected: 0.5317155130331215
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -1497,7 +1497,7 @@ expect:
   emitter: emitter
   field: node_probabilities.IKK
   row: 405
-  expected: 0.8026108009083552
+  expected: 0.8026108009050348
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1532,208 +1532,208 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 420
-  expected: 0.5653493395034968
+  expected: 0.5653493398731855
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 420
-  expected: 0.99
+  expected: 0.9900000000000001
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 420
+  expected: 1.0000000000000002
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.IKK
+  row: 420
+  expected: 0.7981066333499051
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.NFkB
+  row: 420
+  expected: 0.03
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.Apoptosis
+  row: 420
+  expected: 0.0
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.Survival
+  row: 420
+  expected: 0.0
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: tnf_occupancy.TNF_R
+  row: 435
+  expected: 0.9090909090909091
+  rel: 1.0e-09
+  abs: 0.0
+- kind: scalar
+  emitter: emitter
+  field: nfkb_fraction
+  row: 435
+  expected: 0.5653493398731855
+  rel: 1.0e-09
+  abs: 0.0
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.TNF
+  row: 435
+  expected: 0.9900000000000001
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.TNFR
+  row: 435
+  expected: 1.0000000000000002
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.IKK
+  row: 435
+  expected: 0.7981066333499051
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.NFkB
+  row: 435
+  expected: 0.03
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.Apoptosis
+  row: 435
+  expected: 0.0
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.Survival
+  row: 435
+  expected: 0.0
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: tnf_occupancy.TNF_R
+  row: 450
+  expected: 0.9090909090909091
+  rel: 1.0e-09
+  abs: 0.0
+- kind: scalar
+  emitter: emitter
+  field: nfkb_fraction
+  row: 450
+  expected: 0.59652403747098
+  rel: 1.0e-09
+  abs: 0.0
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.TNF
+  row: 450
+  expected: 0.9882200997521535
+  rel: 0.0
+  abs: 1.0e-09
+- kind: scalar
+  emitter: emitter
+  field: node_probabilities.TNFR
+  row: 450
   expected: 1.0
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
-  row: 420
-  expected: 0.7981066333643285
+  row: 450
+  expected: 0.8
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
-  row: 420
+  row: 450
   expected: 0.03
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.Apoptosis
-  row: 420
+  row: 450
   expected: 0.0
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.Survival
-  row: 420
+  row: 450
   expected: 0.0
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: tnf_occupancy.TNF_R
-  row: 435
+  row: 465
   expected: 0.9090909090909091
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: nfkb_fraction
-  row: 435
-  expected: 0.5653493395034968
+  row: 465
+  expected: 0.59652403747098
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
-  row: 435
-  expected: 0.99
+  row: 465
+  expected: 0.9882200997521535
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
-  row: 435
+  row: 465
   expected: 1.0
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
-  row: 435
-  expected: 0.7981066333643285
+  row: 465
+  expected: 0.8
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
-  row: 435
+  row: 465
   expected: 0.03
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.Apoptosis
-  row: 435
-  expected: 0.0
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.Survival
-  row: 435
-  expected: 0.0
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: tnf_occupancy.TNF_R
-  row: 450
-  expected: 0.9090909090909091
-  rel: 1.0e-09
-  abs: 0.0
-- kind: scalar
-  emitter: emitter
-  field: nfkb_fraction
-  row: 450
-  expected: 0.5965240371281839
-  rel: 1.0e-09
-  abs: 0.0
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.TNF
-  row: 450
-  expected: 0.9882200997548941
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.TNFR
-  row: 450
-  expected: 0.9999999999999999
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.IKK
-  row: 450
-  expected: 0.7999999999999998
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.NFkB
-  row: 450
-  expected: 0.030000000000000002
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.Apoptosis
-  row: 450
-  expected: 0.0
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.Survival
-  row: 450
-  expected: 0.0
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: tnf_occupancy.TNF_R
-  row: 465
-  expected: 0.9090909090909091
-  rel: 1.0e-09
-  abs: 0.0
-- kind: scalar
-  emitter: emitter
-  field: nfkb_fraction
-  row: 465
-  expected: 0.5965240371281839
-  rel: 1.0e-09
-  abs: 0.0
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.TNF
-  row: 465
-  expected: 0.9882200997548941
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.TNFR
-  row: 465
-  expected: 0.9999999999999999
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.IKK
-  row: 465
-  expected: 0.7999999999999998
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.NFkB
-  row: 465
-  expected: 0.030000000000000002
-  rel: 0.0
-  abs: 1.0e-09
-- kind: scalar
-  emitter: emitter
-  field: node_probabilities.Apoptosis
   row: 465
   expected: 0.0
   rel: 0.0
@@ -1756,35 +1756,35 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 480
-  expected: 0.6254147486473133
+  expected: 0.6254147489651499
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 480
-  expected: 0.9746213869164255
+  expected: 0.9746213869129106
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 480
-  expected: 0.999315839043359
+  expected: 0.9993158390397524
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 480
-  expected: 0.7906759306385109
+  expected: 0.7906759306251434
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
   row: 480
-  expected: 0.029949592966169655
+  expected: 0.029949592969514806
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1812,35 +1812,35 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 495
-  expected: 0.6254147486473133
+  expected: 0.6254147489651499
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 495
-  expected: 0.9746213869164255
+  expected: 0.9746213869129106
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 495
-  expected: 0.999315839043359
+  expected: 0.9993158390397524
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 495
-  expected: 0.7906759306385109
+  expected: 0.7906759306251434
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
   row: 495
-  expected: 0.029949592966169655
+  expected: 0.029949592969514806
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1868,28 +1868,28 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 510
-  expected: 0.6521839781297883
+  expected: 0.6521839784244602
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 510
-  expected: 0.1964050184002002
+  expected: 0.1964050184024606
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 510
-  expected: 0.8387204258238421
+  expected: 0.8387204258221838
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 510
-  expected: 0.7747580539219703
+  expected: 0.7747580539149601
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1924,28 +1924,28 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 525
-  expected: 0.6521839781297883
+  expected: 0.6521839784244602
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 525
-  expected: 0.1964050184002002
+  expected: 0.1964050184024606
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 525
-  expected: 0.8387204258238421
+  expected: 0.8387204258221838
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 525
-  expected: 0.7747580539219703
+  expected: 0.7747580539149601
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -1980,35 +1980,35 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 540
-  expected: 0.6769824097760246
+  expected: 0.6769824100491977
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 540
-  expected: 0.20078164793512915
+  expected: 0.2007816479368851
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 540
-  expected: 0.8024589356828008
+  expected: 0.8024589356786039
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 540
-  expected: 0.783405737591469
+  expected: 0.7834057375883444
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
   row: 540
-  expected: 0.0347710057833624
+  expected: 0.034771005784784516
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -2036,35 +2036,35 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 555
-  expected: 0.6769824097760246
+  expected: 0.6769824100491977
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 555
-  expected: 0.20078164793512915
+  expected: 0.2007816479368851
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 555
-  expected: 0.8024589356828008
+  expected: 0.8024589356786039
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.IKK
   row: 555
-  expected: 0.783405737591469
+  expected: 0.7834057375883444
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.NFkB
   row: 555
-  expected: 0.0347710057833624
+  expected: 0.034771005784784516
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -2092,21 +2092,21 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 570
-  expected: 0.6999497092877208
+  expected: 0.6999497095409404
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 570
-  expected: 0.2396560228575303
+  expected: 0.239656022860039
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 570
-  expected: 0.0181553526992545
+  expected: 0.018155352699619765
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -2148,21 +2148,21 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 585
-  expected: 0.6999497092877208
+  expected: 0.6999497095409404
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNF
   row: 585
-  expected: 0.2396560228575303
+  expected: 0.239656022860039
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
   emitter: emitter
   field: node_probabilities.TNFR
   row: 585
-  expected: 0.0181553526992545
+  expected: 0.018155352699619765
   rel: 0.0
   abs: 1.0e-09
 - kind: scalar
@@ -2204,7 +2204,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 600
-  expected: 0.7212152955868946
+  expected: 0.7212152958215933
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2260,7 +2260,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 615
-  expected: 0.7212152955868946
+  expected: 0.7212152958215933
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2316,7 +2316,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 630
-  expected: 0.7408990381483459
+  expected: 0.7408990383658526
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2372,7 +2372,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 645
-  expected: 0.7408990381483459
+  expected: 0.7408990383658526
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2428,7 +2428,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 660
-  expected: 0.7591119199017832
+  expected: 0.7591119201033304
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2484,7 +2484,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 675
-  expected: 0.7591119199017832
+  expected: 0.7591119201033304
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2540,7 +2540,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 690
-  expected: 0.7759566475210468
+  expected: 0.7759566477077754
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2596,7 +2596,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 705
-  expected: 0.7759566475210468
+  expected: 0.7759566477077754
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2652,7 +2652,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 720
-  expected: 0.7915282090590565
+  expected: 0.7915282092320236
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2708,7 +2708,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 735
-  expected: 0.7915282090590565
+  expected: 0.7915282092320236
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2764,7 +2764,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 750
-  expected: 0.8059144317677275
+  expected: 0.8059144319279125
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2820,7 +2820,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 765
-  expected: 0.8059144317677275
+  expected: 0.8059144319279125
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2876,7 +2876,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 780
-  expected: 0.8191964294068227
+  expected: 0.8191964295551311
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2932,7 +2932,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 795
-  expected: 0.8191964294068227
+  expected: 0.8191964295551311
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -2988,7 +2988,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 810
-  expected: 0.8314490644478068
+  expected: 0.8314490645850764
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3044,7 +3044,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 825
-  expected: 0.8314490644478068
+  expected: 0.8314490645850764
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3100,7 +3100,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 840
-  expected: 0.8427413625024851
+  expected: 0.8427413626294908
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3156,7 +3156,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 855
-  expected: 0.8427413625024851
+  expected: 0.8427413626294908
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3212,7 +3212,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 870
-  expected: 0.8531368951307546
+  expected: 0.8531368952482106
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3268,7 +3268,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 885
-  expected: 0.8531368951307546
+  expected: 0.8531368952482106
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3324,7 +3324,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 900
-  expected: 0.8626941255712197
+  expected: 0.8626941256797857
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3380,7 +3380,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 915
-  expected: 0.8626941255712197
+  expected: 0.8626941256797857
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3436,7 +3436,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 930
-  expected: 0.8714667590167734
+  expected: 0.8714667591170574
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3492,7 +3492,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 945
-  expected: 0.8714667590167734
+  expected: 0.8714667591170574
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3548,7 +3548,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 960
-  expected: 0.8795040191464668
+  expected: 0.8795040192390279
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3604,7 +3604,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 975
-  expected: 0.8795040191464668
+  expected: 0.8795040192390279
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar
@@ -3660,7 +3660,7 @@ expect:
   emitter: emitter
   field: nfkb_fraction
   row: 990
-  expected: 0.8868509351252702
+  expected: 0.8868509352106223
   rel: 1.0e-09
   abs: 0.0
 - kind: scalar

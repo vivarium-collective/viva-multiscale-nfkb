@@ -32,8 +32,8 @@ Symbols in the table:
   Step for $u$ and $d$, MaBoSS saw the new rates one coupling interval late for half the seeds. With one Step and
   priority 1, every row is identical over six seeds. The release rule was reported upstream as [process-bigraph#284](https://github.com/vivarium-collective/process-bigraph/issues/284) and fixed by [#285](https://github.com/vivarium-collective/process-bigraph/pull/285) (73ca6fb, 2026-11-19): a finished Step is
   released from trigger paths at or below its outputs, and the fallback's ties are broken deterministically. The fix is
-  in no release yet (the latest, 1.11.0, is from 2026-11-01), and compose-api's environments pin 1.9.1, so the
-  `priority` stays until a release with the fix reaches them.
+  in process-bigraph 1.11.2, which `compose/` and `mash-bb433b1002@4` run. The `priority` stays: the composite has
+  not been re-tested without it, and the workspace environment is on 1.11.0, which does not have the fix.
 - **$f$** is NF-κB's nuclear fraction (below; derived on {doc}`../science/lipniacki-model`).
 - **κ** is how fast the fate network's NF-κB node flips, in s⁻¹ (below).
 - **`k_time`** is the death clock, Calzone units per second ({doc}`time`). Every network rate is multiplied by it, so

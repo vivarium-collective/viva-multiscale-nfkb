@@ -14,7 +14,7 @@ resolution-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "viva-basic-processes", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4" }]
+overrides = [{ name = "viva-basic-processes", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=b14175abf180a488043ee5b420d9e319a8981622" }]
 
 [[package]]
 name = "accessible-pygments"
@@ -1798,10 +1798,10 @@ requires-dist = [
     { name = "scipy", marker = "extra == 'analysis'" },
     { name = "statsmodels", marker = "extra == 'analysis'", specifier = ">=0.14" },
     { name = "typer", marker = "extra == 'cli'" },
-    { name = "viva-basic-processes", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4" },
-    { name = "viva-maboss", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-maboss?rev=a57c21a1c7ca8f5aa27252d3d4c696d70153019f" },
+    { name = "viva-basic-processes", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=b14175abf180a488043ee5b420d9e319a8981622" },
+    { name = "viva-maboss", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-maboss?rev=91fef49635c6de8d2ec2064f6ff7c45986fa0ea2" },
     { name = "viva-pde-particle", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-pde-particle?rev=25e8a058f01cf2f107e6504899baa11d13fff0de" },
-    { name = "viva-tellurium", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-tellurium?rev=846f87c57058a6bfa383619c9ae7587f0d81453c" },
+    { name = "viva-tellurium", marker = "extra == 'simulators'", git = "https://github.com/vivarium-collective/viva-tellurium?rev=df97a7cb0ec49da14d0974e9d588cc2aab9f616c" },
     { name = "vivarium-workbench", marker = "extra == 'dashboard'", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
 ]
 provides-extras = ["dashboard", "analysis", "dev", "cli", "simulators"]
@@ -3796,8 +3796,8 @@ wheels = [
 
 [[package]]
 name = "viva-basic-processes"
-version = "0.4.0"
-source = { git = "https://github.com/vivarium-collective/viva-basic-processes?rev=f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4#f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4" }
+version = "0.4.2"
+source = { git = "https://github.com/vivarium-collective/viva-basic-processes?rev=b14175abf180a488043ee5b420d9e319a8981622#b14175abf180a488043ee5b420d9e319a8981622" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
@@ -3871,8 +3871,8 @@ xarray = [
 
 [[package]]
 name = "viva-maboss"
-version = "0.1.2"
-source = { git = "https://github.com/vivarium-collective/viva-maboss?rev=a57c21a1c7ca8f5aa27252d3d4c696d70153019f#a57c21a1c7ca8f5aa27252d3d4c696d70153019f" }
+version = "0.1.3"
+source = { git = "https://github.com/vivarium-collective/viva-maboss?rev=91fef49635c6de8d2ec2064f6ff7c45986fa0ea2#91fef49635c6de8d2ec2064f6ff7c45986fa0ea2" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "cmaboss" },
@@ -3927,8 +3927,8 @@ evaluator = [
 
 [[package]]
 name = "viva-tellurium"
-version = "0.2.3"
-source = { git = "https://github.com/vivarium-collective/viva-tellurium?rev=846f87c57058a6bfa383619c9ae7587f0d81453c#846f87c57058a6bfa383619c9ae7587f0d81453c" }
+version = "0.2.4"
+source = { git = "https://github.com/vivarium-collective/viva-tellurium?rev=df97a7cb0ec49da14d0974e9d588cc2aab9f616c#df97a7cb0ec49da14d0974e9d588cc2aab9f616c" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "libroadrunner" },
