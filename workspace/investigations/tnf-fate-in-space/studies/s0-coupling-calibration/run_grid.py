@@ -1,8 +1,7 @@
 """Study 0's canonical runner (study.yaml canonical_runs): run the calibration grid and record it in the workbench.
 
 Split by design (Alex, 2026-11-04: "Pinned env; workbench records"):
-- SIMULATION runs in the workspace's pinned compose/ environment (process-bigraph 1.9.1, the simulators at the commits
-  compose-api pins) through compose-api's own runner, via population.py, exactly as the workspace's checks run.
+- SIMULATION runs in the workspace's pinned compose/ environment (versions pinned in compose/uv.lock) through compose-api's own runner, via population.py, exactly as the workspace's checks run.
 - RECORDING runs here, in the workbench's environment: each grid point is registered in the study's runs.db through
   discovery_engine.run_registry (running, then complete, with its full parameters), its population time series is
   written to parquet-runs/<run_id>/timeseries.parquet, and the workbench is asked to sync runs.db into study.yaml.
@@ -105,7 +104,7 @@ def run_point(name: str, kappa_name: str, minutes: float, cells: int, hours: flo
     params = {"kappa_name": kappa_name, "kappa": kappa, "minutes_per_calzone_unit": minutes, "k_time": k_time,
               "cells": cells, "hours": hours, "interval": 30.0, "base_seed": BASE_SEED, "edits": list(edits),
               "absorb_death": absorb_death,
-              "environment": "compose/ (pinned to compose-api's production mash-up; process-bigraph 1.9.1)"}
+              "environment": "compose/ (versions pinned in compose/uv.lock)"}
     out = HERE / "parquet-runs" / name
     run_registry.register_run(runs_db, name, spec_id=SPEC_ID, status="running", params=params,
                               started_at=time.time(), ws_root=ROOT)

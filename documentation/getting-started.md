@@ -58,7 +58,8 @@ with it as the backend, and runs go there instead of your machine:
 .venv/bin/vivarium-workbench serve --backend-base-url https://compose.cam.uchc.edu
 ```
 
-A run there reproduces a run on your machine to within floating-point noise.
+A run there gives the same cell fates as a run on your machine. NF-κB's nuclear fraction can differ in about the eighth
+digit, because the service's libRoadRunner is newer than this environment's ({doc}`design/decisions`, 63).
 
 ## Next
 

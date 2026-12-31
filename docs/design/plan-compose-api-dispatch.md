@@ -79,7 +79,8 @@ saved state of the one before.
 - **Each run is one population** (270 fate networks and one Lipniacki model, 24 h of simulated time): 402 s on this
   machine, 16.5 min on compose-api (2026-11-23). The smoke run, simulation 12549 (intact, 120 min per unit, near
   ring, bolus 100, batch 1), matched the same archive run here: every cell's fate code at all 2,880 instants, and
-  NF-κB's nuclear fraction to 4e-14 (`compose/live/distance_smoke.yaml`).
+  NF-κB's nuclear fraction to 4e-14, both on libRoadRunner 2.11.0. Against a local run on 2.12.0 that run's nuclear
+  fraction differs by 5.2e-8 (`compose/live/distance_smoke.yaml`; `documentation/design/decisions.md`, 63).
 - **Dispatch.** `s3-distance/dispatch.py submit` sends the 378 runs, never more than `--max-active` of them active at
   once (default 20, Alex 2026-11-23), because compose-api's queue is shared and has no per-user limit. compose-api is
   the record: each run is tagged `nfkb-s3-distance` and `s3:<point>-batch<k>`, so submitting again sends only the

@@ -87,7 +87,7 @@ wheels = [
 
 [[package]]
 name = "bigraph-schema"
-version = "1.8.1"
+version = "1.8.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -96,9 +96,9 @@ dependencies = [
     { name = "pint" },
     { name = "plum-dispatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1e/af/b98986bab188aa4a1280591bd180febbc718fa834866d9d2f76df7b269b7/bigraph_schema-1.8.1.tar.gz", hash = "sha256:8bad19838454b6468ac4db10cf06b085da192aac9ddb3de65181655347c4061b", size = 185919, upload-time = "2026-10-12T16:01:10.701Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/91/b7/6c64dc74630817670dd4b9a04dc9450f08f4d0063ffc1d2b6f0d1440329d/bigraph_schema-1.8.4.tar.gz", hash = "sha256:8419b21d2c640113742fe5b2abf37bf3ef2aeaca0d91a9881d402729433d289e", size = 184250, upload-time = "2026-11-20T22:49:17.854Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/ca/69528f16860eafee020efa0ff0a5017c60d9c13189da2f02548197336f35/bigraph_schema-1.8.1-py3-none-any.whl", hash = "sha256:826b75e5df8ab60079a0f3adc529abb51ab955daf0f0ddc9be02c2444d60b3df", size = 185499, upload-time = "2026-10-12T16:01:09.133Z" },
+    { url = "https://files.pythonhosted.org/packages/94/85/b7cdd78a10ac073ddeb1ca5240cd409c4271d93d316b3d444257a5b49bc0/bigraph_schema-1.8.4-py3-none-any.whl", hash = "sha256:23c2a14a2fb6881bcd65f1dc030fcc2d57252d103f1f336e92ec6eaf7846ffca", size = 182170, upload-time = "2026-11-20T22:49:16.493Z" },
 ]
 
 [[package]]
@@ -557,16 +557,16 @@ wheels = [
 
 [[package]]
 name = "libroadrunner"
-version = "2.11.0"
+version = "2.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/7d/c631e0f04bf1195c6dfca93b91f11db12cc0e0dee9a456df01c53bdc93ec/libroadrunner-2.11.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:50c286be19ea4aee53db6ed359b0fd87738a2661c170bb07832c2186f010108d", size = 34264862, upload-time = "2026-10-21T20:52:22.058Z" },
-    { url = "https://files.pythonhosted.org/packages/88/15/f143bb61bbf27532dfee01799dc5418fad9b0f9390cf2e9be39441cf74c4/libroadrunner-2.11.0-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:5ab524c8964200d482f068bda44d446c555e4d7d0278e872d2927e4a54b05854", size = 36670198, upload-time = "2026-10-21T20:52:25.553Z" },
-    { url = "https://files.pythonhosted.org/packages/41/21/1e556f8cdd74a2fcfa8c8287c3dd8141be260594d7ed38968af7f452bc2f/libroadrunner-2.11.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:bc8736c90bdfaa98d52311bdda6a133aaaa919085473e0b6d4ae59984dd236be", size = 50798266, upload-time = "2026-10-21T20:52:28.608Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/16/93b747fda29dd15171832a595f9145d1292528a865cc3156670f99d8c94f/libroadrunner-2.11.0-cp312-cp312-win_amd64.whl", hash = "sha256:5713ac61d37556853c433c3ef285108b5860539ed1773770be9f0ecf83823632", size = 25092542, upload-time = "2026-10-21T20:52:31.721Z" },
+    { url = "https://files.pythonhosted.org/packages/75/e1/73694f3bfc8df0e7cbb0cf6a46a8b2b54161691877a7215e21a1bf190b65/libroadrunner-2.12.0-cp310-abi3-macosx_15_0_arm64.whl", hash = "sha256:e280755b2835e5371d0c99fb8320ce14896b711f3b40991778e570ead26ad367", size = 48197999, upload-time = "2026-12-08T03:44:54.417Z" },
+    { url = "https://files.pythonhosted.org/packages/98/40/c7544befdbc059b391c0b6094e30fd3bf41a221db7215b3d5a733c60b1f0/libroadrunner-2.12.0-cp310-abi3-macosx_15_0_x86_64.whl", hash = "sha256:52e5a141943c976c401d5e1ad4c297f6bfaacf17a9c34865f1286e9276db449b", size = 57402482, upload-time = "2026-12-08T03:45:00.453Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/19/215990664717722a0bf47c6de8a18055631727eb82047a63b908bc07d1b5/libroadrunner-2.12.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:7a883e1d7c55cc478f342fbcd5f1c71a2e42ee7b9efd2f5344a901cd9e1fb5af", size = 74263030, upload-time = "2026-12-08T03:45:05.342Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/a3/aa94b3405336c70ab05068d1b44f18fa17895fc7030cafbeb9f9e882f883/libroadrunner-2.12.0-cp310-abi3-win_amd64.whl", hash = "sha256:a190fa6e3d48aa8d0b859083c2ed6323911681c1dca83f40828e9351825985fa", size = 38008506, upload-time = "2026-12-08T03:45:08.818Z" },
 ]
 
 [[package]]
@@ -676,13 +676,13 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bigraph-schema", specifier = "==1.8.1" },
-    { name = "process-bigraph", specifier = "==1.9.1" },
+    { name = "bigraph-schema", specifier = "==1.8.4" },
+    { name = "process-bigraph", specifier = "==1.11.2" },
     { name = "tellurium", specifier = "==2.2.13.1" },
-    { name = "viva-basic-processes", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4" },
-    { name = "viva-maboss", git = "https://github.com/vivarium-collective/viva-maboss?rev=a57c21a1c7ca8f5aa27252d3d4c696d70153019f" },
+    { name = "viva-basic-processes", git = "https://github.com/vivarium-collective/viva-basic-processes?rev=b14175abf180a488043ee5b420d9e319a8981622" },
+    { name = "viva-maboss", git = "https://github.com/vivarium-collective/viva-maboss?rev=91fef49635c6de8d2ec2064f6ff7c45986fa0ea2" },
     { name = "viva-pde-particle", git = "https://github.com/vivarium-collective/viva-pde-particle?rev=25e8a058f01cf2f107e6504899baa11d13fff0de" },
-    { name = "viva-tellurium", git = "https://github.com/vivarium-collective/viva-tellurium?rev=846f87c57058a6bfa383619c9ae7587f0d81453c" },
+    { name = "viva-tellurium", git = "https://github.com/vivarium-collective/viva-tellurium?rev=df97a7cb0ec49da14d0974e9d588cc2aab9f616c" },
 ]
 
 [[package]]
@@ -705,21 +705,21 @@ wheels = [
 
 [[package]]
 name = "numpy"
-version = "2.5.4"
+version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/95/b0/c7453d0b6e2073c3264468b106ee1563750cecc910965e67357e3698c83e/numpy-2.5.4.tar.gz", hash = "sha256:9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a", size = 20866315, upload-time = "2026-10-10T20:05:31.422Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/97/ba2074e92b7befea137e77ea8471e768bbd87c339b7e8c9f5a931949f977/numpy-2.5.4-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:c6342f54c67093cae5c0227eb0eb772fdb79f2a2c37a6eb278b9909ee06aa356", size = 17001609, upload-time = "2026-10-10T20:02:40.843Z" },
-    { url = "https://files.pythonhosted.org/packages/ff/a9/bac826765e971d8e16e2064e9ac7525fd69b40ac17c905033a7f5442023f/numpy-2.5.4-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b11e8fda06a7d69f15ebf542660b74466c2e51094800c1fb794f47ad4faeef17", size = 12015718, upload-time = "2026-10-10T20:02:43.45Z" },
-    { url = "https://files.pythonhosted.org/packages/31/2f/5ea3570fcb8ccd0882bea99436a513b2c85dad8f774a2057849130a8fb99/numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:9cb18a327b49c5c337f972b03682f6a49855525faaf3c0d3e9c96cd0fd8880a8", size = 5451717, upload-time = "2026-10-10T20:02:46.169Z" },
-    { url = "https://files.pythonhosted.org/packages/34/f2/b4fc1bafca03868220b5eaf729d2f21ebd7d7b151c0f9e144fe212bbca35/numpy-2.5.4-cp312-cp312-macosx_14_0_x86_64.whl", hash = "sha256:aec3fc4b32ff82421274f5d205c559c51c840c8df66a78efd7f3612dd005a26a", size = 6789926, upload-time = "2026-10-10T20:02:48.139Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/96/8319e2457ae4333c62c815c7006b869a4f60985c1e01024c2f8c6c040fe5/numpy-2.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:fe4d21ab149f15e4e6043dfb0de87e6e5f34ac176cde83060e9802981fca2ac2", size = 15695312, upload-time = "2026-10-10T20:02:50.115Z" },
-    { url = "https://files.pythonhosted.org/packages/43/a3/c799c62e19c337e6d3770b08e475887fb30ce8477d3c09efca6b2f0228a6/numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fbde6962867ee75b48b0ee29b2b9372ec5d617799dbaf38e82dc0596f2f7738a", size = 16727283, upload-time = "2026-10-10T20:02:53.186Z" },
-    { url = "https://files.pythonhosted.org/packages/39/6b/3604e53fb00314d0dc1b94ec9125a1484f649c0a17480b1f0f0c7a9d6250/numpy-2.5.4-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:381a7a3d2e65e64c0ec302795ab9dc12bb1e73f150904699c153716177eebdaf", size = 17047890, upload-time = "2026-10-10T20:02:56.038Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/7a/e8b58a5289a0d464c52885de47c35a935cdd70c03a4c3ab94a5126416dd0/numpy-2.5.4-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:b89d0aaae2fe498c648f4c4795c084db535af5bd98ef942b2a3681fb74ce8645", size = 18485839, upload-time = "2026-10-10T20:02:59.018Z" },
-    { url = "https://files.pythonhosted.org/packages/6f/c9/47094f597015009f310b8c900def59065ef1ff5a6fe7b51fc65ec58ec2c6/numpy-2.5.4-cp312-cp312-win32.whl", hash = "sha256:9968ab7e49b93ac6e1c3b2239732183152c9150f16308d30b66a372cffe3483c", size = 6138936, upload-time = "2026-10-10T20:03:01.626Z" },
-    { url = "https://files.pythonhosted.org/packages/12/33/fefe62073dc8acfd0f2b9ed7c003af2f50aa61555e113e6db02b8f79f145/numpy-2.5.4-cp312-cp312-win_amd64.whl", hash = "sha256:a7b1b6353e36a7e50de2973a38d705c88ee93adcf120673cee7f45a4a3fa223a", size = 12573091, upload-time = "2026-10-10T20:03:04.349Z" },
-    { url = "https://files.pythonhosted.org/packages/1a/07/161270b0c2eec56e4c905f6d6d22e1b836887b2cb189d3f5820aa588e9dd/numpy-2.5.4-cp312-cp312-win_arm64.whl", hash = "sha256:aa1cce2ff3f8d953de38b76bf44602caeb69f101430208f64a10067f7cb4b1d3", size = 10521630, upload-time = "2026-10-10T20:03:06.767Z" },
+    { url = "https://files.pythonhosted.org/packages/20/74/5b99f425938870958d43dc9f7b17c684e793ce47ec46b7885cdc7acea285/numpy-2.5.5-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:7da9a248f149cfbb220c6da964a59c8d051d516704f7758acfb81eb382a05d97", size = 14750374, upload-time = "2026-11-15T21:30:10.113Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/f4/06db317e93dd6d618786004c1761214b113832bb77294c8513776956702a/numpy-2.5.5-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b96e9ee49ccbdb5676359f852a4497f7a9c5df6c377d8877f5330d6fd3ff42e4", size = 10749920, upload-time = "2026-11-15T21:30:13.092Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca", size = 5513680, upload-time = "2026-11-15T21:30:15.201Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/a1/6563b74cd67e3873f9897afebb3244529b1494d4c0df30f3201329a7e316/numpy-2.5.5-cp312-cp312-macosx_14_0_x86_64.whl", hash = "sha256:f5e8603f0892d1b848e12124863b5b29af72383ee9b25ddc6fe4967d4c1ee6ef", size = 6797540, upload-time = "2026-11-15T21:30:17.172Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/22/82184e9a5b50a4a298e9f8fe0bd8cfc483672dbfea8a3b57c78e2376b139/numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a0750f2156d53446caca85663d0b65d67214e1664b9050454a731ea1418d176a", size = 15284117, upload-time = "2026-11-15T21:30:19.167Z" },
+    { url = "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507", size = 15720599, upload-time = "2026-11-15T21:30:21.273Z" },
+    { url = "https://files.pythonhosted.org/packages/25/cd/182cf60bd9c34e617c516f138f2f68988760062fa65fca8fcc97875cf7cf/numpy-2.5.5-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:86868185bf4b6c4e5a8628ac42cfa165cd9530266c731f7dd1d11b4ad7e7cd1c", size = 16503566, upload-time = "2026-11-15T21:30:24.023Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/57/4fa4723e80be805f68af552731ed483974b2a11e511284a9ef6aafbcb3cf/numpy-2.5.5-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:7fb87c4bcc73850ef433a0c42f096b010d3d3d284e9d00028bb030b43df3d078", size = 17082560, upload-time = "2026-11-15T21:30:26.224Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/0b/73d2bd5be85d3178a862e8354e2d6441b4040fadf1e7d999e01b0bdfa5c6/numpy-2.5.5-cp312-cp312-win32.whl", hash = "sha256:263b2aa236d752b18f90c5107137d24b2e3856d7db37725609f0ab5bcdb58881", size = 6146378, upload-time = "2026-11-15T21:30:28.328Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl", hash = "sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30", size = 12580189, upload-time = "2026-11-15T21:30:30.025Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/5e/09ae9d0d02fbfe6b160043349bbe73e6bbbbfb2565bb46146dd943687271/numpy-2.5.5-cp312-cp312-win_arm64.whl", hash = "sha256:f6622e32cb46c60bee3b2c7dd7f5c22bdc86fcb8630336b4822ec81c3986111a", size = 10535386, upload-time = "2026-11-15T21:30:32.112Z" },
 ]
 
 [[package]]
@@ -886,20 +886,16 @@ wheels = [
 
 [[package]]
 name = "process-bigraph"
-version = "1.9.1"
+version = "1.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bigraph-schema" },
-    { name = "matplotlib" },
-    { name = "pandas" },
     { name = "pint" },
     { name = "requests" },
-    { name = "scipy" },
-    { name = "sympy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/6a/b2c1620fdfab048c6de03d4f5a092aaf8177294b8dadfcfc0750499fa6a9/process_bigraph-1.9.1.tar.gz", hash = "sha256:9b476fa963688811a2c485ea2b17d683e61fa687b018921a44a159a85d53b7d0", size = 253316, upload-time = "2026-10-13T14:16:30.927Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/80/db8b9f06ba2dbb91ee1f83847f48539e7244e0037ff81ee25b33a5609da1/process_bigraph-1.11.2.tar.gz", hash = "sha256:1157bb80699c7cfca772d7145660c6111a7c3869e5eac752cef89a02e603d431", size = 264101, upload-time = "2026-11-24T05:15:52.169Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/59/f7cae4aebe79797d984b03ba07b7424053f1430d9c773e1c47c102f0e96f/process_bigraph-1.9.1-py3-none-any.whl", hash = "sha256:5a464e1cc8799cc2751e2f4e0c5128f542bbef34be95a40867d00fe7f864db0a", size = 274023, upload-time = "2026-10-13T14:16:28.438Z" },
+    { url = "https://files.pythonhosted.org/packages/de/d2/b9774e37ddae62a7f450061a7bf867e822401d2889d387faf74b16efa828/process_bigraph-1.11.2-py3-none-any.whl", hash = "sha256:e1e1cfe9e91d0ead1cf585d30efa6747e2c3917901415bc5dcd8eb75ba7b4865", size = 280195, upload-time = "2026-11-24T05:15:50.407Z" },
 ]
 
 [[package]]
@@ -1442,8 +1438,8 @@ wheels = [
 
 [[package]]
 name = "viva-basic-processes"
-version = "0.4.0"
-source = { git = "https://github.com/vivarium-collective/viva-basic-processes?rev=f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4#f9ea4bd35f1ab94e4a8e9e715eaf78da0d04fcc4" }
+version = "0.4.2"
+source = { git = "https://github.com/vivarium-collective/viva-basic-processes?rev=b14175abf180a488043ee5b420d9e319a8981622#b14175abf180a488043ee5b420d9e319a8981622" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
@@ -1453,8 +1449,8 @@ dependencies = [
 
 [[package]]
 name = "viva-maboss"
-version = "0.1.2"
-source = { git = "https://github.com/vivarium-collective/viva-maboss?rev=a57c21a1c7ca8f5aa27252d3d4c696d70153019f#a57c21a1c7ca8f5aa27252d3d4c696d70153019f" }
+version = "0.1.3"
+source = { git = "https://github.com/vivarium-collective/viva-maboss?rev=91fef49635c6de8d2ec2064f6ff7c45986fa0ea2#91fef49635c6de8d2ec2064f6ff7c45986fa0ea2" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "cmaboss" },
@@ -1484,8 +1480,8 @@ dependencies = [
 
 [[package]]
 name = "viva-tellurium"
-version = "0.2.3"
-source = { git = "https://github.com/vivarium-collective/viva-tellurium?rev=846f87c57058a6bfa383619c9ae7587f0d81453c#846f87c57058a6bfa383619c9ae7587f0d81453c" }
+version = "0.2.4"
+source = { git = "https://github.com/vivarium-collective/viva-tellurium?rev=df97a7cb0ec49da14d0974e9d588cc2aab9f616c#df97a7cb0ec49da14d0974e9d588cc2aab9f616c" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "libroadrunner" },

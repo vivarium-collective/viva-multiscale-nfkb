@@ -2,8 +2,9 @@
 
 The composite is a [process-bigraph](https://github.com/vivarium-collective/process-bigraph) document, and every
 claim about it is checked by running documents through compose-api. This page defines the vocabulary the design pages
-use. The semantics described are those of the pinned engine (process-bigraph 1.9.1, with its type system
-bigraph-schema 1.8.1).
+use. The semantics described were established on process-bigraph 1.9.1, with its type system bigraph-schema 1.8.1. The
+pinned engine is now 1.11.2 (bigraph-schema 1.8.4), on which every check passes; the descriptions were not re-derived
+on it ({doc}`decisions`, 63).
 
 ## A composite is a document
 

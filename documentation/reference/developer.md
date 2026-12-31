@@ -22,11 +22,13 @@ export COMPOSE_API_DIR=/path/to/compose-api
 
 | Environment | Where | What it is for |
 |---|---|---|
-| **The run environment** | `compose/` (its own `pyproject.toml` and `uv.lock`) | Pinned to what compose-api's registry installs in a new environment: process-bigraph 1.9.1 and its type system, bigraph-schema 1.8.1, Python 3.12, and each simulator package at the commit compose-api's registry pins. Every check runs here. |
+| **The run environment** | `compose/` (its own `pyproject.toml` and `uv.lock`) | Pinned to what compose-api's registry installs in a new environment: process-bigraph 1.11.2 and its type system, bigraph-schema 1.8.4, Python 3.12, and each simulator package at the commit compose-api's registry pins. Every check runs here. |
 | **The workspace environment** | the repository root | This repository's own Python package (`viva_multiscale_nfkb`), the vivarium-workbench dashboard that records study runs, and the `docs` group that builds this documentation. |
 
 They are separate because a check that passes here must pass the same way on compose-api. The run environment
-installs the same packages at the same versions the service's composed image does.
+installs the simulator packages at the same commits, and the same libRoadRunner, NumPy, SciPy, SymPy and cMaBoSS, as
+`mash-bb433b1002@4`; other libraries can differ. The workspace environment keeps libRoadRunner 2.11.0
+({doc}`../design/decisions`, 63).
 
 ## Run every check
 

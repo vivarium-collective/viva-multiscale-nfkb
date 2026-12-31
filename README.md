@@ -107,7 +107,7 @@ and fate layers on their own, with TNF held on.
   once the exposure studies show how dose alone acts.
 - **The model runs the same everywhere.** The three scales run together on a laptop and on BioSimulations'
   compose-api, the service that runs these models on a compute cluster. A run there, on Linux, reproduces a local run
-  on macOS to within floating-point noise (`compose/live/tnf_field_cell.yaml`).
+  on macOS with the same package versions to within floating-point noise (`compose/live/tnf_field_cell.yaml`).
 
 The full story, from the biology and the mathematics to every design decision and why, is in the documentation
 (`documentation/`). Build it with

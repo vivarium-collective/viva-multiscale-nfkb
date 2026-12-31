@@ -8,7 +8,7 @@ working NF-κB mostly survive constant TNF, and each result below says what it s
 
 The TNF field, the NF-κB signalling and the cell's fate run together, on a laptop and on
 [compose-api](https://compose.cam.uchc.edu), BioSimulations' service for running these models on a compute cluster. A
-run there, on Linux, matches a run on macOS to within floating-point noise. Every part of the model, and every
+run there, on Linux, matches a run on macOS with the same package versions to within floating-point noise. Every part of the model, and every
 connection between parts, is checked against an answer that doesn't come from the code under test
 ({doc}`verification/index`).
 
